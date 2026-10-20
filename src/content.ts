@@ -28,7 +28,7 @@ export const impact = [
   { value: "250+", label: "microservices deployed via Helm on EKS" },
   { value: "5,000+", label: "users on the systems I ran at HFCL" },
   { value: "87.5%", label: "less CPU on a 500 MB edge robot" },
-  { value: "60+", label: "Reframe installs across 10 countries" },
+  { value: "100+", label: "Reframe installs on the Chrome Web Store" },
 ];
 
 export type Project = {
@@ -47,6 +47,20 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    // Kept deliberately short: name, one line and the usage number only. No stack, architecture or live link.
+    id: "medscribe",
+    name: "MedScribe",
+    category: "AI · healthcare · co-founder",
+    headline: "An AI clinical scribe, in real use.",
+    summary: "I co-founded MedScribe, an AI clinical scribe for doctors. Used by 2 doctors so far.",
+    details: [],
+    metric: "Used by 2 doctors so far",
+    stack: [],
+    links: [],
+    colors: ["#0f766e", "#5eead4"],
+    glyph: "✚",
+  },
+  {
     id: "reframe",
     name: "Reframe",
     category: "Chrome extension",
@@ -57,7 +71,7 @@ export const projects: Project[] = [
       "Zero data collection and zero network requests: it only injects a bundled stylesheet.",
       "Re-applies itself across LinkedIn's in-page navigation, so it survives a single-page app it doesn't control.",
     ],
-    metric: "60+ installs · 10 countries · 4.7★",
+    metric: "100+ installs · 10+ countries · 4.7★",
     stack: ["Manifest V3", "JavaScript", "CSS", "Chrome APIs"],
     links: [
       { label: "Chrome Web Store", url: "https://chromewebstore.google.com/detail/reframe-linkedin-messagin/mmapbabiapjdkdfafnppbbebnadpjcep" },
