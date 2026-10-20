@@ -15,7 +15,7 @@ export function AppView({ id, openApp }: { id: AppId; openApp: (id: AppId) => vo
     case "projects":
       return <ProjectsApp />;
     case "blog":
-      return <BlogApp />;
+      return <BlogApp openApp={openApp} />;
     case "experience":
       return <ExperienceApp />;
     case "terminal":

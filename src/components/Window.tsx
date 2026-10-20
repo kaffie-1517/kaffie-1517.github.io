@@ -45,7 +45,15 @@ export function Window({ title, rect, z, focused, bounds, onFocus, onClose, chil
       dragMomentum={false}
       dragConstraints={bounds}
       dragElastic={0.04}
-      onPointerDown={onFocus}
+      onPointerDown={(e) => {
+        onFocus();
+        // The top strip moves the window, like a title bar, except where a control sits (toolbar buttons, search).
+        if (isTitleBar(e)) {
+          e.preventDefault(); // stops the drag from selecting text inside the window
+          controls.start(e);
+        }
+      }}
+      onDoubleClick={(e) => isTitleBar(e) && toggleMax()}
       initial={{ opacity: 0, scale: 0.94, ...rect }}
       animate={{ opacity: 1, scale: 1, ...box }}
       exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.14 } }}
@@ -53,15 +61,6 @@ export function Window({ title, rect, z, focused, bounds, onFocus, onClose, chil
       style={{ x, y, zIndex: z, position: "fixed" }}
       className={`glass-dark overflow-hidden rounded-[22px] text-zinc-100 transition-[filter] ${focused ? "" : "brightness-[0.92]"}`}
     >
-      {/* Invisible title bar: drag to move, double-click to maximise. */}
-      <div
-        className="absolute inset-x-0 top-0 z-10 h-12"
-        onPointerDown={(e) => {
-          e.preventDefault(); // stops the drag from selecting text inside the window
-          controls.start(e);
-        }}
-        onDoubleClick={toggleMax}
-      />
       {/* Traffic lights sit inside the floating sidebar, as in macOS Tahoe. Grey when the window isn't focused. */}
       <div className="group absolute left-[20px] top-[20px] z-20 flex gap-2" onPointerDown={(e) => e.stopPropagation()}>
         <Light color={focused ? "#ff5f57" : "#5a5a5f"} label="Close" onClick={onClose} sign="×" />
@@ -71,6 +70,14 @@ export function Window({ title, rect, z, focused, bounds, onFocus, onClose, chil
       <div className="h-full">{children}</div>
     </motion.section>
   );
+}
+
+const TITLE_BAR = 52;
+const CONTROLS = "button, a, input, textarea, select, label, [role='button']";
+
+function isTitleBar(e: React.PointerEvent | React.MouseEvent) {
+  const top = (e.currentTarget as HTMLElement).getBoundingClientRect().top;
+  return e.clientY - top < TITLE_BAR && !(e.target as HTMLElement).closest(CONTROLS);
 }
 
 function Light({ color, label, sign, onClick }: { color: string; label: string; sign: string; onClick: () => void }) {

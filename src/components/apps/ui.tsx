@@ -5,9 +5,20 @@ import { Glyph } from "../icons";
 // Shared pieces of macOS app chrome.
 
 // Floating glass sidebar (macOS Tahoe): inset from the window edge, rounded, with room for the traffic lights.
-export function Sidebar({ children, className = "", footer }: { children: React.ReactNode; className?: string; footer?: React.ReactNode }) {
+export function Sidebar({
+  children,
+  className = "",
+  footer,
+  tools,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  footer?: React.ReactNode;
+  tools?: React.ReactNode; // icons on the traffic-light row, right-aligned (e.g. New Folder, sidebar toggle)
+}) {
   return (
     <aside className={`glass relative m-2 mr-0 hidden shrink-0 flex-col rounded-[20px] px-2 pb-2.5 pt-[52px] ${className}`}>
+      {tools && <div className="absolute right-2 top-[6px] z-[2] flex items-center gap-1 text-white/55">{tools}</div>}
       <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
       {footer}
     </aside>

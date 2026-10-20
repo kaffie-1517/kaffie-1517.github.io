@@ -20,6 +20,7 @@ export const profile = {
 export const socials = [
   { id: "github", label: "GitHub", url: "https://github.com/kaffie-1517" },
   { id: "linkedin", label: "LinkedIn", url: "https://www.linkedin.com/in/jasmeetsingh1517/" },
+  { id: "x", label: "X", url: "https://x.com/kaffie1517" },
   { id: "youtube", label: "YouTube", url: "https://www.youtube.com/@KaffKube" },
   { id: "blog", label: "Hashnode", url: "https://jasmeetsingh1517.hashnode.dev/" },
 ] as const;

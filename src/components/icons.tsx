@@ -158,8 +158,8 @@ export function AppIcon({ id }: { id: AppId }) {
 }
 
 // Brand tiles for the phone home screen (iOS-style squircles).
-export function BrandTile({ id }: { id: "github" | "linkedin" | "youtube" | "blog" }) {
-  const bg = { github: "#24292f", linkedin: "#0a66c2", youtube: "#ff0033", blog: "#2962ff" }[id];
+export function BrandTile({ id }: { id: "github" | "linkedin" | "x" | "youtube" | "blog" }) {
+  const bg = { github: "#24292f", linkedin: "#0a66c2", x: "#000000", youtube: "#ff0033", blog: "#2962ff" }[id];
   const Icon = Glyph[id];
   return (
     <span className="relative grid h-full w-full place-items-center rounded-[22%] text-white shadow-[0_6px_10px_rgba(0,0,0,0.35)]" style={{ background: bg }}>
@@ -192,6 +192,11 @@ export const Glyph = {
   linkedin: ({ className }: GlyphProps) => (
     <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
       <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.15-.02-2.64-1.6-2.64-1.62 0-1.86 1.26-1.86 2.56v4.92h-4z" />
+    </svg>
+  ),
+  x: ({ className }: GlyphProps) => (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
     </svg>
   ),
   youtube: ({ className }: GlyphProps) => (
@@ -281,6 +286,57 @@ export const Glyph = {
       <circle cx="9" cy="9" r="3" />
       <circle cx="17" cy="10" r="2.4" />
       <path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5M15 14.6c2.6-.4 4.6 1.2 5.4 4.4" />
+    </svg>
+  ),
+  ellipsis: ({ className }: GlyphProps) => (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
+      <circle cx="5" cy="12" r="1.9" />
+      <circle cx="12" cy="12" r="1.9" />
+      <circle cx="19" cy="12" r="1.9" />
+    </svg>
+  ),
+  compose: ({ className }: GlyphProps) => (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M11 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5V13" />
+      <path d="M17.6 3.6a1.9 1.9 0 0 1 2.8 2.8L12 14.8l-3.6.8.8-3.6z" />
+    </svg>
+  ),
+  checklist: ({ className }: GlyphProps) => (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <circle cx="5.5" cy="7" r="2.6" fill="currentColor" stroke="none" />
+      <path d="M4.3 7l.9.9 1.6-1.7" stroke="#1e1e22" strokeWidth="1.3" />
+      <circle cx="5.5" cy="16.5" r="2.4" />
+      <path d="M11 7h9M11 16.5h9" />
+    </svg>
+  ),
+  table: ({ className }: GlyphProps) => (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+      <rect x="3" y="4.5" width="18" height="15" rx="2" />
+      <path d="M3 9.5h18M3 14.5h18M9 9.5v10M15 9.5v10" />
+    </svg>
+  ),
+  paperclip: ({ className }: GlyphProps) => (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+      <path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.4 8.4a1.7 1.7 0 0 1-2.4-2.4l7.7-7.7" />
+    </svg>
+  ),
+  newFolder: ({ className }: GlyphProps) => (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" aria-hidden>
+      <path d="M3 8a2 2 0 0 1 2-2h4l2 2h5M3 8v9.5A2.5 2.5 0 0 0 5.5 20h12a2.5 2.5 0 0 0 2.5-2.5V12" />
+      <path d="M19 3v6M16 6h6" />
+    </svg>
+  ),
+  sidebar: ({ className }: GlyphProps) => (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
+      <rect x="3" y="4.5" width="18" height="15" rx="3" />
+      <path d="M9.5 4.5v15" />
+      <path d="M5.5 8h2M5.5 11h2" strokeLinecap="round" />
+    </svg>
+  ),
+  searchMenu: ({ className }: GlyphProps) => (
+    <svg viewBox="0 0 28 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <circle cx="10" cy="10" r="6" />
+      <path d="M14.5 14.5L19 19M21.5 9.5l2.2 2.2 2.2-2.2" />
     </svg>
   ),
   share: ({ className }: GlyphProps) => (
