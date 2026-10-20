@@ -19,7 +19,7 @@ Every word lives in [`src/content.ts`](src/content.ts). Components only render i
 
 ```bash
 npm install
-npm run dev     # http://localhost:3000
+npm run dev     # http://localhost:3000 (builds into .next-dev, so it never clashes with npm run build)
 npm run build   # static export in out/
 ```
 
@@ -27,4 +27,4 @@ npm run build   # static export in out/
 
 Next.js 15 (static export) · TypeScript · Tailwind CSS 4 · framer-motion. Icons are drawn in `src/components/icons.tsx`; no third-party artwork.
 
-Hosting plan: S3 + CloudFront with Terraform, deployed by GitHub Actions over OIDC.
+Live at https://kaffie-1517.github.io. Every push to `main` is linted, built and deployed to GitHub Pages by `.github/workflows/deploy.yml`.
