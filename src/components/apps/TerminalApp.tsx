@@ -101,8 +101,8 @@ export function TerminalApp({ openApp }: { openApp: (id: AppId) => void }) {
   const quick = ["whoami", "kubectl get projects", "experience", "contact", "sudo hire jasmeet"];
 
   return (
-    <div className="flex h-full flex-col bg-[#141414] font-mono text-[13px] leading-relaxed text-zinc-200" onClick={() => inputRef.current?.focus({ preventScroll: true })}>
-      <p className="pt-3.5 text-center text-xs text-zinc-500">jasmeet — zsh — 90×28</p>
+    <div className="flex h-full flex-col bg-black/45 font-mono text-[13px] leading-relaxed text-zinc-100" onClick={() => inputRef.current?.focus({ preventScroll: true })}>
+      <p className="pt-[17px] text-center text-[13px] font-semibold text-white/55 [font-family:var(--font-sans)]">jasmeet — -zsh — 90×28</p>
       <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 pb-3 pt-3">
         {lines.map((l, i) => (
           <pre key={i} className="whitespace-pre-wrap break-words">

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { profile, socials } from "@/content";
+import { Glyph } from "../icons";
 
 // Composes a draft in the visitor's own mail app; nothing is sent from this site.
 export function MailApp() {
@@ -11,9 +12,10 @@ export function MailApp() {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center justify-end border-b border-white/10 px-4 pb-2 pt-3">
-        <a href={href} className="rounded-md bg-blue-500 px-3 py-1 text-sm font-semibold text-white hover:bg-blue-400">
-          Open in mail app ↗
+      <div className="flex items-center justify-between border-b border-white/10 pb-2.5 pl-[calc(var(--app-top)*2.4)] pr-4 pt-3">
+        <p className="text-[15px] font-semibold">New Message</p>
+        <a href={href} aria-label="Send from your mail app" className="glass relative flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium text-white hover:brightness-125">
+          <Glyph.send className="h-4 w-4 text-[#0a84ff]" /> Send
         </a>
       </div>
       <Field label="To:">

@@ -161,6 +161,7 @@ export const openSource = [
     summary: "Multi-cluster batch scheduling on Kubernetes. I wrote a Go (Ginkgo) end-to-end test suite that runs on Kind + Karmada.",
     stack: ["Go", "Ginkgo", "Kubernetes", "Karmada"],
     url: "https://github.com/volcano-sh/volcano-global",
+    logo: "/logos/volcano.png",
     colors: ["#b91c1c", "#f97316"] as [string, string],
   },
   {
@@ -170,6 +171,7 @@ export const openSource = [
     summary: "Change detection and reactive data processing, created at Microsoft Azure Incubations. Merged PRs in CI and docs.",
     stack: ["Rust", "GitHub Actions", "Docs"],
     url: "https://github.com/drasi-project",
+    logo: "/logos/drasi.png",
     colors: ["#0f766e", "#2dd4bf"] as [string, string],
   },
 ];
@@ -182,7 +184,7 @@ export type Role = {
   end: string | null; // null = present
   dates: string;
   color: string;
-  mark: string;
+  logo: string;
   points: string[];
 };
 
@@ -195,18 +197,18 @@ export const experience: Role[] = [
     end: null,
     dates: "Jan 2026 – Present",
     color: "#14b8a6",
-    mark: "D",
+    logo: "/logos/drasi.png",
     points: ["Merged PRs in CI and docs for a Rust-based CNCF project."],
   },
   {
-    org: "CNCF · LFX Mentorship",
-    label: "LFX · Volcano",
-    title: "Mentee, Volcano-global (Term 1)",
+    org: "Cloud Native Computing Foundation (CNCF)",
+    label: "CNCF · LFX",
+    title: "LFX Mentee, Volcano-global (Term 1)",
     start: "2026-03",
     end: "2026-05",
     dates: "Term 1 2026",
     color: "#3b82f6",
-    mark: "L",
+    logo: "/logos/cncf.png",
     points: ["Go (Ginkgo) end-to-end tests for Kubernetes multi-cluster scheduling on Kind + Karmada."],
   },
   {
@@ -217,7 +219,7 @@ export const experience: Role[] = [
     end: "2026-02",
     dates: "Jun 2024 – Feb 2026",
     color: "#22c55e",
-    mark: "H",
+    logo: "/logos/hfcl.jpg",
     points: [
       "Helm deploys to Kubernetes (EKS) across 250+ microservices serving 5,000+ users.",
       "Serverless layer (Lambda, SQS, S3, Step Functions, DynamoDB) as code with SAM/CloudFormation; bi-weekly releases via GitHub Actions.",
@@ -232,7 +234,7 @@ export const experience: Role[] = [
     end: "2024-06",
     dates: "Jan 2024 – Jun 2024",
     color: "#84cc16",
-    mark: "H",
+    logo: "/logos/hfcl.jpg",
     points: ["Linux incident troubleshooting; cron-driven Bash scripts for disk and log rotation."],
   },
   {
@@ -243,14 +245,14 @@ export const experience: Role[] = [
     end: null,
     dates: "2022 – Present",
     color: "#a855f7",
-    mark: "G",
+    logo: "/logos/gdg.png",
     points: ["Led the region's first DevFest."],
   },
 ];
 
 export const education = [
-  { school: "IIT Patna", degree: "M.Tech, Computer Science & Engineering", dates: "Expected June 2028" },
-  { school: "NIT Srinagar", degree: "B.Tech, Electronics & Communication", dates: "2020 – 2024" },
+  { school: "IIT Patna", degree: "M.Tech, Computer Science & Engineering", dates: "Expected June 2028", logo: "/logos/iitp.png" },
+  { school: "NIT Srinagar", degree: "B.Tech, Electronics & Communication", dates: "2020 – 2024", logo: "/logos/nitsri.png" },
 ];
 
 export const community = [

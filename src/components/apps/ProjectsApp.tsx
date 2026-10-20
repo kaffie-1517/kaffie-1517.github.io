@@ -2,7 +2,9 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useMemo, useState } from "react";
-import { openSource, projects, type Project } from "@/content";
+import { openSource, profile, projects, type Project } from "@/content";
+import { Glyph } from "../icons";
+import { Badge, Chips, LogoTile, Pill, SearchBox, SideItem, Sidebar } from "./ui";
 
 type Tab = "discover" | "oss";
 
@@ -19,15 +21,27 @@ export function ProjectsApp() {
 
   return (
     <div className="@container flex h-full">
-      <aside className="hidden w-60 shrink-0 flex-col border-r border-white/10 bg-white/[0.03] px-3 pb-4 pt-[var(--app-top)] @2xl:flex">
+      <Sidebar
+        className="w-60 @2xl:flex"
+        footer={
+          <div className="flex items-center gap-2.5 border-t border-white/10 px-1.5 pt-2.5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={profile.photo} alt="" className="h-8 w-8 rounded-full bg-zinc-200 object-cover object-top" />
+            <div className="min-w-0 leading-tight">
+              <p className="truncate text-[13px] font-semibold">{profile.name}</p>
+              <p className="truncate text-[12px] text-white/50">M.Tech · IIT Patna</p>
+            </div>
+          </div>
+        }
+      >
         <SearchBox value={query} onChange={(v) => (setQuery(v), setSelected(null), setTab("discover"))} />
-        <SideItem active={tab === "discover"} onClick={() => (setTab("discover"), setSelected(null))} icon="☆">
+        <SideItem active={tab === "discover"} onClick={() => (setTab("discover"), setSelected(null))} icon={<Glyph.star className="h-4 w-4" />}>
           Discover
         </SideItem>
-        <SideItem active={tab === "oss"} onClick={() => (setTab("oss"), setSelected(null))} icon="⎈">
+        <SideItem active={tab === "oss"} onClick={() => (setTab("oss"), setSelected(null))} icon={<Glyph.helm className="h-4 w-4" />}>
           Open Source
         </SideItem>
-      </aside>
+      </Sidebar>
 
       <main className="min-w-0 flex-1 overflow-y-auto px-5 pb-10 pt-[var(--app-top)] @2xl:px-10">
         <div className="mb-4 flex gap-2 @2xl:hidden">
@@ -66,10 +80,10 @@ export function ProjectsApp() {
                     href={o.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="group rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition hover:bg-white/[0.07]"
+                    className="group rounded-[20px] border border-white/10 bg-white/[0.05] p-5 transition hover:bg-white/[0.08]"
                   >
                     <div className="mb-4 flex items-center gap-3">
-                      <Badge colors={o.colors} glyph={o.name[0]} />
+                      <LogoTile src={o.logo} alt={`${o.name} logo`} size="h-14 w-14" />
                       <div>
                         <p className="font-semibold">{o.name}</p>
                         <p className="text-sm text-zinc-400">{o.org}</p>
@@ -111,7 +125,7 @@ function Hero({ onSelect }: { onSelect: (p: Project) => void }) {
             {p.glyph}
           </span>
           <div className="relative max-w-xl">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-white/75">Featured project</p>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-white/75">Projects I love</p>
             <h2 className="text-3xl font-bold leading-tight tracking-tight text-white @2xl:text-5xl">{p.headline}</h2>
             <p className="mt-4 text-[15px] leading-relaxed text-white/85">{p.summary}</p>
           </div>
@@ -187,61 +201,6 @@ function Detail({ project: p, onBack }: { project: Project; onBack: () => void }
       </ul>
       <Chips items={p.stack} />
     </div>
-  );
-}
-
-export function Badge({ colors, glyph, large }: { colors: [string, string]; glyph: string; large?: boolean }) {
-  return (
-    <span
-      style={{ background: `linear-gradient(135deg, ${colors[0]}, ${colors[1]})` }}
-      className={`grid shrink-0 place-items-center rounded-[22%] font-bold text-white shadow-lg ${large ? "h-24 w-24 text-4xl" : "h-14 w-14 text-2xl"}`}
-    >
-      {glyph}
-    </span>
-  );
-}
-
-export function Chips({ items }: { items: string[] }) {
-  return (
-    <div className="mt-4 flex flex-wrap gap-2">
-      {items.map((s) => (
-        <span key={s} className="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-xs text-zinc-300">
-          {s}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-export function SearchBox({ value, onChange }: { value: string; onChange: (v: string) => void }) {
-  return (
-    <label className="mb-3 flex items-center gap-2 rounded-lg bg-white/[0.08] px-3 py-1.5 text-sm text-zinc-400 focus-within:ring-2 focus-within:ring-blue-500/60">
-      <span aria-hidden>⌕</span>
-      <input value={value} onChange={(e) => onChange(e.target.value)} placeholder="Search" className="w-full bg-transparent text-zinc-100 outline-none placeholder:text-zinc-500" />
-    </label>
-  );
-}
-
-export function SideItem({ active, onClick, icon, children, count }: { active: boolean; onClick: () => void; icon: string; children: React.ReactNode; count?: number }) {
-  return (
-    <button
-      onClick={onClick}
-      className={`mb-1 flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-[15px] ${active ? "bg-white/10 text-blue-400" : "text-zinc-200 hover:bg-white/5"}`}
-    >
-      <span aria-hidden className="w-4 text-center">
-        {icon}
-      </span>
-      <span className="flex-1">{children}</span>
-      {count !== undefined && <span className="text-sm text-zinc-500">{count}</span>}
-    </button>
-  );
-}
-
-export function Pill({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button onClick={onClick} className={`rounded-full px-4 py-1.5 text-sm ${active ? "bg-white/15 text-white" : "bg-white/5 text-zinc-400"}`}>
-      {children}
-    </button>
   );
 }
 

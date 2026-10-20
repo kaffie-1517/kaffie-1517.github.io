@@ -82,7 +82,7 @@ export function Desktop() {
         </div>
 
         <div className="flex min-w-0 flex-1 flex-col items-end">
-          <p className="pointer-events-none mb-4 hidden font-mono text-sm italic text-zinc-500 xl:block">psst… try dragging things ✦</p>
+          <p className="pointer-events-none mb-4 hidden font-mono text-sm italic text-white/45 xl:block">psst… try dragging things ✦</p>
           <div className="grid grid-cols-[repeat(2,7rem)] gap-x-2 gap-y-[3vh]">
             <span />
             <DesktopFile bounds={deskRef} label="me.png" onOpen={() => openApp("about")}>
@@ -160,8 +160,8 @@ function DesktopFile({ bounds, label, onOpen, children }: { bounds: RefObject<HT
       aria-label={`${label}: double-click to open`}
       className="group relative flex w-28 cursor-grab flex-col items-center gap-1.5 focus:outline-none active:cursor-grabbing"
     >
-      <span className="h-20 w-20 overflow-hidden rounded-xl shadow-[0_10px_24px_rgba(0,0,0,0.5)] ring-white/40 group-focus:ring-2">{children}</span>
-      <span className="rounded px-1.5 font-mono text-sm text-zinc-200 group-focus:bg-blue-600">{label}</span>
+      <span className="h-[72px] w-[72px] overflow-hidden rounded-[8px] shadow-[0_8px_20px_rgba(0,0,0,0.45)] ring-white/50 group-focus:rounded-[10px] group-focus:bg-white/15 group-focus:ring-[3px]">{children}</span>
+      <span className="rounded-[5px] px-1.5 text-[13px] font-medium text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.7)] group-focus:bg-[#0a5fd9]">{label}</span>
     </motion.button>
   );
 }
@@ -182,14 +182,14 @@ function ImpactWidget({ bounds }: { bounds: RefObject<HTMLDivElement | null> }) 
       dragConstraints={bounds}
       dragMomentum={false}
       whileDrag={{ scale: 1.02, zIndex: 5 }}
-      className="relative w-full cursor-grab rounded-3xl border border-white/10 bg-zinc-900/70 p-5 text-zinc-100 shadow-2xl backdrop-blur-xl active:cursor-grabbing"
+      className="glass relative w-full cursor-grab rounded-[24px] p-5 text-white active:cursor-grabbing"
     >
-      <p className="font-mono text-xs text-zinc-500">$ kubectl top jasmeet</p>
+      <p className="font-mono text-xs text-white/55">$ kubectl top jasmeet</p>
       <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3">
         {impact.map((s) => (
           <div key={s.label}>
             <p className="text-2xl font-bold tabular-nums">{s.value}</p>
-            <p className="text-xs leading-snug text-zinc-400">{s.label}</p>
+            <p className="text-xs leading-snug text-white/65">{s.label}</p>
           </div>
         ))}
       </div>

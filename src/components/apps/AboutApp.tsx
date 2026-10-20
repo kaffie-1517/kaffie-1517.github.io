@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import { community, education, impact, profile, socials } from "@/content";
-import { Chips, Pill, SideItem } from "./ProjectsApp";
+import { Glyph } from "../icons";
+import { Chips, LogoTile, Pill, SideHeading, SideItem, Sidebar } from "./ui";
 
 type Tab = "about" | "education" | "community";
-const TABS: { id: Tab; label: string; icon: string }[] = [
-  { id: "about", label: "About me", icon: "☺" },
-  { id: "education", label: "Education", icon: "◇" },
-  { id: "community", label: "Community", icon: "◎" },
+const TABS: { id: Tab; label: string; icon: React.ReactNode }[] = [
+  { id: "about", label: "About Me", icon: <Glyph.person className="h-4 w-4" /> },
+  { id: "education", label: "Education", icon: <Glyph.cap className="h-4 w-4" /> },
+  { id: "community", label: "Community", icon: <Glyph.people className="h-4 w-4" /> },
 ];
 
 export function AboutApp() {
@@ -16,14 +17,24 @@ export function AboutApp() {
 
   return (
     <div className="@container flex h-full">
-      <aside className="hidden w-52 shrink-0 border-r border-white/10 bg-white/[0.03] px-3 pt-[var(--app-top)] @2xl:block">
-        <p className="mb-2 px-3 text-xs font-semibold text-zinc-500">Favourites</p>
+      <Sidebar className="w-52 @2xl:flex">
+        <SideHeading>Favourites</SideHeading>
         {TABS.map((t) => (
           <SideItem key={t.id} active={tab === t.id} onClick={() => setTab(t.id)} icon={t.icon}>
             {t.label}
           </SideItem>
         ))}
-      </aside>
+        <SideHeading>Elsewhere</SideHeading>
+        {socials.map((s) => {
+          const Icon = Glyph[s.id];
+          return (
+            <a key={s.id} href={s.url} target="_blank" rel="noreferrer" className="mb-0.5 flex items-center gap-2.5 rounded-[9px] px-2.5 py-[7px] text-[14px] text-white/85 hover:bg-white/[0.06]">
+              <Icon className="h-4 w-4 text-blue-400" />
+              {s.label}
+            </a>
+          );
+        })}
+      </Sidebar>
       <main className="min-w-0 flex-1 overflow-y-auto px-6 pb-10 pt-[var(--app-top)] @2xl:px-10">
         <div className="mb-5 flex gap-2 @2xl:hidden">
           {TABS.map((t) => (
@@ -40,25 +51,25 @@ export function AboutApp() {
               <img src={profile.photo} alt={profile.name} className="h-32 w-32 rounded-3xl bg-zinc-200 object-cover object-top shadow-xl" />
               <div>
                 <h1 className="text-3xl font-bold tracking-tight">{profile.name}</h1>
-                <p className="text-lg text-zinc-400">
+                <p className="text-lg text-white/60">
                   {profile.title} · {profile.tagline}
                 </p>
                 <div className="mt-3 flex flex-wrap gap-1.5">
                   {profile.badges.map((b) => (
-                    <span key={b} className="rounded-md bg-white/10 px-2 py-0.5 text-xs font-medium text-zinc-200">
+                    <span key={b} className="rounded-md bg-white/10 px-2 py-0.5 text-xs font-medium text-white/90">
                       {b}
                     </span>
                   ))}
                 </div>
               </div>
             </div>
-            <p className="mt-6 text-lg leading-relaxed text-zinc-200">{profile.bio}</p>
-            <p className="mt-3 leading-relaxed text-zinc-400">{profile.now}</p>
+            <p className="mt-6 text-lg leading-relaxed text-white/90">{profile.bio}</p>
+            <p className="mt-3 leading-relaxed text-white/60">{profile.now}</p>
             <div className="mt-6 grid gap-3 @xl:grid-cols-2">
               {impact.map((s) => (
                 <div key={s.label} className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
                   <p className="text-2xl font-bold tabular-nums">{s.value}</p>
-                  <p className="text-sm text-zinc-400">{s.label}</p>
+                  <p className="text-sm text-white/60">{s.label}</p>
                 </div>
               ))}
             </div>
@@ -77,10 +88,13 @@ export function AboutApp() {
           <div className="max-w-2xl space-y-3">
             <h1 className="mb-4 text-3xl font-bold tracking-tight">Education</h1>
             {education.map((e) => (
-              <div key={e.school} className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+              <div key={e.school} className="flex items-center gap-4 rounded-[20px] border border-white/10 bg-white/[0.04] p-5">
+                <LogoTile src={e.logo} alt={`${e.school} logo`} size="h-14 w-14" />
+                <div>
                 <p className="text-lg font-semibold">{e.school}</p>
-                <p className="text-zinc-400">{e.degree}</p>
-                <p className="mt-1 text-sm text-zinc-500">{e.dates}</p>
+                <p className="text-white/60">{e.degree}</p>
+                <p className="mt-1 text-sm text-white/45">{e.dates}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -91,7 +105,7 @@ export function AboutApp() {
             <h1 className="mb-4 text-3xl font-bold tracking-tight">Community</h1>
             <ul className="space-y-3">
               {community.map((c) => (
-                <li key={c} className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-zinc-200">
+                <li key={c} className="rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-white/90">
                   {c}
                 </li>
               ))}

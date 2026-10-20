@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { notes, type Note } from "@/content";
-import { SearchBox, SideItem } from "./ProjectsApp";
+import { Glyph } from "../icons";
+import { SearchBox, SideHeading, SideItem, Sidebar } from "./ui";
 
 type Folder = "All" | Note["folder"];
 
@@ -33,36 +34,36 @@ export function BlogApp() {
 
   return (
     <div className="@container flex h-full text-zinc-100">
-      <aside className="hidden w-52 shrink-0 border-r border-white/10 bg-white/[0.03] px-3 pt-[var(--app-top)] @4xl:block">
-        <p className="mb-2 px-3 text-xs font-semibold text-zinc-500">Writing</p>
+      <Sidebar className="w-52 @4xl:flex">
+        <SideHeading>Writing</SideHeading>
         {(["All", "Blog", "Posts"] as Folder[]).map((f) => (
-          <SideItem key={f} active={folder === f} onClick={() => setFolder(f)} icon="▭" count={count(f)}>
-            {f === "All" ? "All notes" : f === "Blog" ? "Blog (Hashnode)" : "Posts (LinkedIn)"}
+          <SideItem key={f} active={folder === f} onClick={() => setFolder(f)} icon={<Glyph.folder className="h-4 w-4" />} tint="text-[#ffcc00]" count={count(f)}>
+            {f === "All" ? "All Notes" : f === "Blog" ? "Hashnode" : "LinkedIn"}
           </SideItem>
         ))}
-      </aside>
+      </Sidebar>
 
-      <section className={`w-full shrink-0 flex-col border-r border-white/10 px-3 pt-[var(--app-top)] @2xl:flex @2xl:w-72 ${showList ? "flex" : "hidden"}`}>
+      <section className={`w-full shrink-0 flex-col border-r border-white/[0.08] px-3 pt-[var(--app-top)] @2xl:flex @2xl:w-72 @4xl:pt-4 ${showList ? "flex" : "hidden"}`}>
         <div className="mb-2 px-2">
-          <p className="font-semibold">{folder === "All" ? "All notes" : folder}</p>
-          <p className="text-xs text-zinc-500">{list.length} notes</p>
+          <p className="font-semibold">{folder === "All" ? "All Notes" : folder === "Blog" ? "Hashnode" : "LinkedIn"}</p>
+          <p className="text-xs text-white/45">{list.length} notes</p>
         </div>
         <SearchBox value={query} onChange={setQuery} />
         <div className="flex-1 overflow-y-auto pb-6">
           {byYear.map(([year, items]) => (
             <div key={year}>
-              <p className="border-b border-white/10 px-2 pb-1 pt-3 text-sm font-semibold">{year}</p>
+              <p className="border-b border-white/[0.08] px-2 pb-1 pt-3 text-[15px] font-bold">{year}</p>
               {items.map((n) => (
                 <button
                   key={n.id}
                   onClick={() => (setId(n.id), setShowList(false))}
-                  className={`mt-1 w-full rounded-lg px-3 py-2.5 text-left ${n.id === id ? "bg-yellow-600/60" : "hover:bg-white/5"}`}
+                  className={`mt-1 w-full rounded-[10px] px-3 py-2.5 text-left ${n.id === id ? "bg-[#a07c00]/80" : "hover:bg-white/5"}`}
                 >
                   <p className="truncate font-semibold">{n.title}</p>
-                  <p className="truncate text-sm text-zinc-400">
+                  <p className="truncate text-[13px] text-white/60">
                     {fmt(n.date, { day: "2-digit", month: "2-digit", year: "2-digit" })} &nbsp;{n.body[0]}
                   </p>
-                  <p className="mt-0.5 text-xs text-zinc-500">▭ {n.where}</p>
+                  <p className="mt-0.5 flex items-center gap-1 text-xs text-white/45"><Glyph.folder className="h-3 w-3" /> {n.where}</p>
                 </button>
               ))}
             </div>
@@ -70,17 +71,20 @@ export function BlogApp() {
         </div>
       </section>
 
-      <article className={`min-w-0 flex-1 overflow-y-auto px-6 pb-10 pt-[var(--app-top)] @2xl:block @2xl:px-12 ${showList ? "hidden" : "block"}`}>
-        <button onClick={() => setShowList(true)} className="mb-4 text-sm text-yellow-500 @2xl:hidden">
+      <article className={`relative min-w-0 flex-1 overflow-y-auto px-6 pb-10 pt-[var(--app-top)] @2xl:block @2xl:px-12 ${showList ? "hidden" : "block"}`}>
+        <a href={note.url} target="_blank" rel="noreferrer" aria-label={`Open on ${note.where}`} className="absolute right-4 top-3.5 rounded-md px-2 py-1 text-[13px] text-white/60 hover:bg-white/10 hover:text-white">
+          Open ↗
+        </a>
+        <button onClick={() => setShowList(true)} className="mb-4 text-sm text-[#ffcc00] @2xl:hidden">
           ‹ Notes
         </button>
-        <p className="text-center text-sm text-zinc-500">{fmt(note.date, { day: "numeric", month: "long", year: "numeric" })}</p>
+        <p className="text-center text-[13px] text-white/45">{fmt(note.date, { day: "numeric", month: "long", year: "numeric" })}</p>
         <h1 className="mx-auto mt-4 max-w-2xl text-3xl font-bold leading-tight tracking-tight">{note.title}</h1>
-        <div className="mx-auto mt-6 max-w-2xl space-y-4 text-[17px] leading-relaxed text-zinc-300">
+        <div className="mx-auto mt-6 max-w-2xl space-y-4 text-[17px] leading-relaxed text-white/80">
           {note.body.map((p) => (
             <p key={p}>{p}</p>
           ))}
-          <a href={note.url} target="_blank" rel="noreferrer" className="inline-block rounded-lg bg-yellow-500 px-4 py-2 font-semibold text-black hover:bg-yellow-400">
+          <a href={note.url} target="_blank" rel="noreferrer" className="inline-block rounded-full bg-[#ffcc00] px-5 py-2 text-[15px] font-semibold text-black hover:brightness-110">
             Read on {note.where} →
           </a>
         </div>

@@ -31,43 +31,46 @@ export function MenuBar({ appName, onOpenAbout, onOpenTerminal }: { appName: str
     : "";
 
   return (
-    <header className="fixed inset-x-0 top-0 z-[9500] flex h-8 items-center justify-between bg-black/35 px-4 text-[13px] text-zinc-100 backdrop-blur-xl">
-      <div className="flex items-center gap-4" ref={ref}>
-        <button aria-label="System menu" onClick={() => setMenu((m) => !m)} className="rounded px-1 py-0.5 hover:bg-white/15">
-          <Glyph.helm className="h-4 w-4" />
+    <header className="fixed inset-x-0 top-0 z-[9500] flex h-8 select-none items-center justify-between bg-black/15 px-3 text-[13.5px] font-medium text-white backdrop-blur-2xl [text-shadow:0_1px_2px_rgba(0,0,0,0.25)]">
+      <div className="flex items-center gap-1" ref={ref}>
+        <button aria-label="Apple menu" onClick={() => setMenu((m) => !m)} className={`rounded-md px-2.5 py-1 ${menu ? "bg-white/20" : "hover:bg-white/10"}`}>
+          <Glyph.apple className="h-[15px] w-[15px] -translate-y-px" />
         </button>
-        <span className="font-semibold">{appName}</span>
+        <span className="px-2 font-bold">{appName}</span>
         {menu && (
-          <div className="absolute left-3 top-8 w-56 rounded-lg border border-white/10 bg-zinc-800/95 p-1 shadow-2xl backdrop-blur-xl">
+          <div className="glass-dark absolute left-2 top-[34px] w-60 rounded-xl p-1.5 font-normal [text-shadow:none]">
             <MenuItem onClick={() => (setMenu(false), onOpenAbout())}>About {profile.short}</MenuItem>
-            <MenuItem onClick={() => (setMenu(false), onOpenTerminal())}>Open Terminal</MenuItem>
-            <div className="my-1 h-px bg-white/10" />
-            <Link href="/plain" className="block rounded px-3 py-1.5 hover:bg-blue-500">
-              Plain view (no windows)
+            <div className="mx-2 my-1 h-px bg-white/10" />
+            <MenuItem onClick={() => (setMenu(false), onOpenTerminal())}>Open Terminal…</MenuItem>
+            <Link href="/plain" className="block rounded-md px-3 py-1 hover:bg-blue-500">
+              Plain View
             </Link>
-            <a href={`mailto:${profile.email}`} className="block rounded px-3 py-1.5 hover:bg-blue-500">
-              Email me
+            <div className="mx-2 my-1 h-px bg-white/10" />
+            <a href={`mailto:${profile.email}`} className="block rounded-md px-3 py-1 hover:bg-blue-500">
+              Contact {profile.short}…
             </a>
           </div>
         )}
       </div>
-      <div className="flex items-center gap-4">
-        <a href={`mailto:${profile.email}`} aria-label="Email" className="opacity-90 hover:opacity-100">
-          <Glyph.mail className="h-4 w-4" />
+      <div className="flex items-center gap-[18px] pr-1">
+        <a href={`mailto:${profile.email}`} aria-label="Email" className="opacity-95 hover:opacity-100">
+          <Glyph.mail className="h-[17px] w-[17px]" />
         </a>
         {socials.map((s) => {
           const Icon = Glyph[s.id];
           return (
-            <a key={s.id} href={s.url} target="_blank" rel="noreferrer" aria-label={s.label} className="opacity-90 hover:opacity-100">
-              <Icon className="h-4 w-4" />
+            <a key={s.id} href={s.url} target="_blank" rel="noreferrer" aria-label={s.label} className="opacity-95 hover:opacity-100">
+              <Icon className="h-[15px] w-[15px]" />
             </a>
           );
         })}
-        <Glyph.wifi className="h-4 w-4" />
-        <span aria-hidden className="relative h-3 w-6 rounded-[4px] border border-white/70 p-[1.5px]">
-          <span className="block h-full w-full rounded-[2px] bg-green-400" />
-          <span className="absolute -right-[3px] top-[3px] h-1 w-[2px] rounded-r bg-white/70" />
+        <span aria-hidden className="relative h-[11px] w-[23px] rounded-[3.5px] border border-white/60 p-[1.5px]">
+          <span className="block h-full w-[80%] rounded-[1.5px] bg-white" />
+          <span className="absolute -right-[3.5px] top-[2.5px] h-[4px] w-[1.5px] rounded-r bg-white/60" />
         </span>
+        <Glyph.wifi className="h-[15px] w-[15px]" />
+        <Glyph.search className="h-[14px] w-[14px]" />
+        <Glyph.controlCenter className="h-[16px] w-[16px]" />
         <time suppressHydrationWarning className="tabular-nums">
           {stamp}
         </time>
@@ -78,7 +81,7 @@ export function MenuBar({ appName, onOpenAbout, onOpenTerminal }: { appName: str
 
 function MenuItem({ children, onClick }: { children: React.ReactNode; onClick: () => void }) {
   return (
-    <button onClick={onClick} className="block w-full rounded px-3 py-1.5 text-left hover:bg-blue-500">
+    <button onClick={onClick} className="block w-full rounded-md px-3 py-1 text-left hover:bg-blue-500">
       {children}
     </button>
   );

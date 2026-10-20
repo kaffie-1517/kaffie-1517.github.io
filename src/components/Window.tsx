@@ -51,23 +51,22 @@ export function Window({ title, rect, z, focused, bounds, onFocus, onClose, chil
       exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.14 } }}
       transition={{ type: "spring", stiffness: 420, damping: 34 }}
       style={{ x, y, zIndex: z, position: "fixed" }}
-      className={`overflow-hidden rounded-xl border bg-[#1e1e20] text-zinc-100 ${
-        focused ? "border-white/15 shadow-[0_30px_80px_rgba(0,0,0,0.6)]" : "border-white/10 shadow-[0_16px_40px_rgba(0,0,0,0.45)]"
-      }`}
+      className={`glass-dark overflow-hidden rounded-[22px] text-zinc-100 transition-[filter] ${focused ? "" : "brightness-[0.92]"}`}
     >
       {/* Invisible title bar: drag to move, double-click to maximise. */}
       <div
-        className="absolute inset-x-0 top-0 z-10 h-11 cursor-grab active:cursor-grabbing"
+        className="absolute inset-x-0 top-0 z-10 h-12"
         onPointerDown={(e) => {
           e.preventDefault(); // stops the drag from selecting text inside the window
           controls.start(e);
         }}
         onDoubleClick={toggleMax}
       />
-      <div className="group absolute left-4 top-4 z-20 flex gap-2" onPointerDown={(e) => e.stopPropagation()}>
-        <Light color="#ff5f57" label="Close" onClick={onClose} sign="×" />
-        <Light color="#febc2e" label="Minimise" onClick={onClose} sign="−" />
-        <Light color="#28c840" label={max ? "Restore" : "Maximise"} onClick={toggleMax} sign="+" />
+      {/* Traffic lights sit inside the floating sidebar, as in macOS Tahoe. Grey when the window isn't focused. */}
+      <div className="group absolute left-[20px] top-[20px] z-20 flex gap-2" onPointerDown={(e) => e.stopPropagation()}>
+        <Light color={focused ? "#ff5f57" : "#5a5a5f"} label="Close" onClick={onClose} sign="×" />
+        <Light color={focused ? "#febc2e" : "#5a5a5f"} label="Minimise" onClick={onClose} sign="−" />
+        <Light color={focused ? "#28c840" : "#5a5a5f"} label={max ? "Restore" : "Maximise"} onClick={toggleMax} sign="+" />
       </div>
       <div className="h-full">{children}</div>
     </motion.section>
@@ -80,7 +79,7 @@ function Light({ color, label, sign, onClick }: { color: string; label: string; 
       aria-label={label}
       onClick={onClick}
       style={{ background: color }}
-      className="grid h-3 w-3 place-items-center rounded-full text-[9px] font-bold leading-none text-black/0 group-hover:text-black/60"
+      className="grid h-[13px] w-[13px] place-items-center rounded-full text-[10px] font-bold leading-none text-black/0 shadow-[inset_0_0_0_0.5px_rgba(0,0,0,0.25)] group-hover:text-black/60"
     >
       {sign}
     </button>
