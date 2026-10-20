@@ -286,6 +286,12 @@ export const Glyph = {
       <path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5M15 14.6c2.6-.4 4.6 1.2 5.4 4.4" />
     </svg>
   ),
+  share: ({ className }: GlyphProps) => (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M12 3v12M8 7l4-4 4 4" />
+      <path d="M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16" />
+    </svg>
+  ),
   send: ({ className }: GlyphProps) => (
     <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
       <path d="M3.4 20.4l17.4-7.5a1 1 0 0 0 0-1.8L3.4 3.6a.8.8 0 0 0-1.1 1l2.4 6.4 8.8 1-8.8 1-2.4 6.4a.8.8 0 0 0 1.1 1z" />

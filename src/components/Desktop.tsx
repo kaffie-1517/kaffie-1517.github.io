@@ -52,11 +52,11 @@ export function Desktop() {
   }, [openApp]);
 
   const focused = open.reduce<Open | null>((a, w) => (!a || w.z > a.z ? w : a), null);
-  const appName = focused ? apps.find((a) => a.id === focused.id)!.label : profile.short;
+  const appName = focused ? apps.find((a) => a.id === focused.id)!.label : "Finder";
 
   return (
     <div ref={deskRef} className="wallpaper fixed inset-0 overflow-hidden">
-      <MenuBar appName={appName} onOpenAbout={() => openApp("about")} onOpenTerminal={() => openApp("terminal")} />
+      <MenuBar appName={appName} openApp={openApp} closeAll={() => setOpen([])} closeFocused={() => focused && close(focused.id)} />
 
       {/* Laid out in columns inside the area between menu bar and dock, so nothing overlaps at any desktop size.
           Items are still free to drag anywhere (drag uses transforms, not layout). */}
@@ -85,22 +85,18 @@ export function Desktop() {
           <p className="pointer-events-none mb-4 hidden font-mono text-sm italic text-white/45 xl:block">psst… try dragging things ✦</p>
           <div className="grid grid-cols-[repeat(2,7rem)] gap-x-2 gap-y-[3vh]">
             <span />
-            <DesktopFile bounds={deskRef} label="me.png" onOpen={() => openApp("about")}>
+            <DesktopFile bounds={deskRef} label="me.png" photo onOpen={() => openApp("about")}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={profile.photo} alt="" draggable={false} className="h-full w-full rounded-lg bg-zinc-200 object-cover object-top" />
+              <img src={profile.photo} alt="" draggable={false} className="h-full w-full bg-zinc-200 object-cover object-top" />
             </DesktopFile>
             <DesktopFile bounds={deskRef} label="projects/" onOpen={() => openApp("projects")}>
               <Folder />
             </DesktopFile>
             <DesktopFile bounds={deskRef} label="kubectl.sh" onOpen={() => openApp("terminal")}>
-              <div className="h-full w-full p-1.5">
-                <AppIcon id="terminal" />
-              </div>
+              <AppIcon id="terminal" />
             </DesktopFile>
             <DesktopFile bounds={deskRef} label="blog.md" onOpen={() => openApp("blog")}>
-              <div className="h-full w-full p-1.5">
-                <AppIcon id="blog" />
-              </div>
+              <AppIcon id="blog" />
             </DesktopFile>
           </div>
         </div>
@@ -148,7 +144,19 @@ function Sticky({ bounds, className, tone, children }: { bounds: RefObject<HTMLD
   );
 }
 
-function DesktopFile({ bounds, label, onOpen, children }: { bounds: RefObject<HTMLDivElement | null>; label: string; onOpen: () => void; children: React.ReactNode }) {
+function DesktopFile({
+  bounds,
+  label,
+  onOpen,
+  photo,
+  children,
+}: {
+  bounds: RefObject<HTMLDivElement | null>;
+  label: string;
+  onOpen: () => void;
+  photo?: boolean;
+  children: React.ReactNode;
+}) {
   return (
     <motion.button
       drag
@@ -158,19 +166,39 @@ function DesktopFile({ bounds, label, onOpen, children }: { bounds: RefObject<HT
       onDoubleClick={onOpen}
       onKeyDown={(e) => e.key === "Enter" && onOpen()}
       aria-label={`${label}: double-click to open`}
-      className="group relative flex w-28 cursor-grab flex-col items-center gap-1.5 focus:outline-none active:cursor-grabbing"
+      className="group relative flex w-28 cursor-grab flex-col items-center gap-1 focus:outline-none active:cursor-grabbing"
     >
-      <span className="h-[72px] w-[72px] overflow-hidden rounded-[8px] shadow-[0_8px_20px_rgba(0,0,0,0.45)] ring-white/50 group-focus:rounded-[10px] group-focus:bg-white/15 group-focus:ring-[3px]">{children}</span>
-      <span className="rounded-[5px] px-1.5 text-[13px] font-medium text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.7)] group-focus:bg-[#0a5fd9]">{label}</span>
+      {/* Finder draws a rounded selection box behind the icon and an accent pill behind the name. */}
+      <span className="grid h-[84px] w-[84px] place-items-center rounded-[10px] group-focus:bg-black/25 group-focus:ring-1 group-focus:ring-white/20">
+        {photo ? (
+          <span className="h-[64px] w-[64px] overflow-hidden rounded-[4px] border-[2.5px] border-white bg-white shadow-[0_4px_12px_rgba(0,0,0,0.4)]">{children}</span>
+        ) : (
+          <span className="h-[68px] w-[68px]">{children}</span>
+        )}
+      </span>
+      <span className="rounded-[5px] px-1.5 text-[13px] font-bold text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.6)] group-focus:bg-[var(--accent)] group-focus:[text-shadow:none]">
+        {label}
+      </span>
     </motion.button>
   );
 }
 
+// macOS folder in the system accent colour: back panel with tab, a sheet of paper, lighter front panel.
 function Folder() {
   return (
-    <svg viewBox="0 0 64 64" className="h-full w-full bg-transparent">
-      <path d="M6 16a4 4 0 0 1 4-4h14l5 5h25a4 4 0 0 1 4 4v4H6z" fill="#3b82f6" />
-      <rect x="6" y="22" width="52" height="32" rx="4" fill="#60a5fa" />
+    <svg viewBox="0 0 64 64" className="h-full w-full drop-shadow-[0_3px_5px_rgba(0,0,0,0.35)]">
+      <path d="M5 14.5A3.5 3.5 0 0 1 8.5 11h15.2a3 3 0 0 1 2.2 1l3.3 3.5H55.5A3.5 3.5 0 0 1 59 19v28H5z" fill="var(--accent)" />
+      <path d="M5 14.5A3.5 3.5 0 0 1 8.5 11h15.2a3 3 0 0 1 2.2 1l3.3 3.5H55.5A3.5 3.5 0 0 1 59 19v28H5z" fill="black" opacity="0.18" />
+      <rect x="8" y="18.5" width="48" height="10" rx="2" fill="white" opacity="0.92" />
+      <rect x="5" y="22" width="54" height="31" rx="3.5" fill="var(--accent)" />
+      <rect x="5" y="22" width="54" height="31" rx="3.5" fill="url(#folder-front)" />
+      <defs>
+        <linearGradient id="folder-front" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="white" stopOpacity="0.28" />
+          <stop offset="0.08" stopColor="white" stopOpacity="0.1" />
+          <stop offset="1" stopColor="black" stopOpacity="0.06" />
+        </linearGradient>
+      </defs>
     </svg>
   );
 }

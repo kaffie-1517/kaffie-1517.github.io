@@ -7,7 +7,7 @@ import { Glyph } from "../icons";
 // Floating glass sidebar (macOS Tahoe): inset from the window edge, rounded, with room for the traffic lights.
 export function Sidebar({ children, className = "", footer }: { children: React.ReactNode; className?: string; footer?: React.ReactNode }) {
   return (
-    <aside className={`glass relative m-2 mr-0 hidden shrink-0 flex-col rounded-[16px] px-2.5 pb-2.5 pt-12 ${className}`}>
+    <aside className={`glass relative m-2 mr-0 hidden shrink-0 flex-col rounded-[20px] px-2 pb-2.5 pt-[52px] ${className}`}>
       <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
       {footer}
     </aside>
@@ -15,7 +15,7 @@ export function Sidebar({ children, className = "", footer }: { children: React.
 }
 
 export function SideHeading({ children }: { children: React.ReactNode }) {
-  return <p className="mb-1 mt-3 px-2.5 text-[11px] font-semibold text-white/45 first:mt-0">{children}</p>;
+  return <p className="mb-1 mt-4 px-2.5 text-[12.5px] font-semibold text-white/50 first:mt-0">{children}</p>;
 }
 
 export function SideItem({
@@ -24,7 +24,7 @@ export function SideItem({
   icon,
   children,
   count,
-  tint = "text-blue-400",
+  tint = "text-white/85",
 }: {
   active: boolean;
   onClick: () => void;
@@ -36,13 +36,16 @@ export function SideItem({
   return (
     <button
       onClick={onClick}
-      className={`mb-0.5 flex w-full items-center gap-2.5 rounded-[9px] px-2.5 py-[7px] text-left text-[14px] ${active ? "bg-white/[0.14]" : "hover:bg-white/[0.06]"}`}
+      className={`mb-0.5 flex w-full items-center gap-2.5 rounded-[10px] px-2.5 py-[7px] text-left text-[15px] ${
+        active ? "bg-[var(--accent-soft)] text-white" : "text-white/90 hover:bg-white/[0.07]"
+      }`}
     >
-      <span aria-hidden className={`grid h-[18px] w-[18px] place-items-center ${tint}`}>
+      {/* Selected rows are a solid accent fill with white icon and count, as in Notes/Finder. */}
+      <span aria-hidden className={`grid h-[18px] w-[18px] place-items-center ${active ? "text-white" : tint}`}>
         {icon}
       </span>
-      <span className={`flex-1 ${active ? "text-white" : "text-white/85"}`}>{children}</span>
-      {count !== undefined && <span className="text-[13px] text-white/40 tabular-nums">{count}</span>}
+      <span className="flex-1">{children}</span>
+      {count !== undefined && <span className={`text-[14px] tabular-nums ${active ? "font-semibold text-white" : "text-white/45"}`}>{count}</span>}
     </button>
   );
 }
@@ -53,6 +56,24 @@ export function SearchBox({ value, onChange, placeholder = "Search" }: { value: 
       <Glyph.search className="h-[13px] w-[13px] shrink-0" />
       <input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="w-full bg-transparent text-white outline-none placeholder:text-white/40" />
     </label>
+  );
+}
+
+// Toolbar capsule (Tahoe): a glass pill holding one or more icon buttons.
+export function Capsule({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return <div className={`glass relative flex h-9 items-center gap-0.5 rounded-full px-1 text-white/85 ${className}`}>{children}</div>;
+}
+
+export function CapsuleButton({ label, onClick, href, children }: { label: string; onClick?: () => void; href?: string; children: React.ReactNode }) {
+  const cls = "relative z-[2] grid h-7 min-w-7 place-items-center rounded-full px-1.5 hover:bg-white/15";
+  return href ? (
+    <a href={href} target="_blank" rel="noreferrer" aria-label={label} title={label} className={cls}>
+      {children}
+    </a>
+  ) : (
+    <button aria-label={label} title={label} onClick={onClick} className={cls}>
+      {children}
+    </button>
   );
 }
 
