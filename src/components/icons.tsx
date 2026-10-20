@@ -216,14 +216,15 @@ export const Glyph = {
       <path d="M3.5 7l8.5 6 8.5-6" />
     </svg>
   ),
+  // Proportions from Apple's symbol: bands and gaps both ~17% of the outer radius, ±45°, a wedge at the bottom.
   wifi: ({ className }: GlyphProps) => (
-    <svg viewBox="0 0 24 24" className={className} fill="currentColor" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" aria-hidden>
+    <svg viewBox="0 0 28 24" className={className} fill="currentColor" stroke="currentColor" strokeWidth="1.1" strokeLinejoin="round" aria-hidden>
       {[
-        [0, 4.2],
-        [6.6, 11],
-        [13.4, 17.8],
+        [0, 4.65],
+        [8.95, 10.95],
+        [15.55, 17.45],
       ].map(([r1, r2]) => (
-        <path key={r2} d={fan(12, 20.5, r1, r2)} />
+        <path key={r2} d={fan(14, 21.3, r1, r2)} />
       ))}
     </svg>
   ),
@@ -241,13 +242,12 @@ export const Glyph = {
       <path d="M15.5 15.5L21 21" />
     </svg>
   ),
-  // SF "switch.2": two toggles, knob left on top and right below.
+  // SF "switch.2": an outlined toggle with its knob on the left, above a solid toggle with a knob-shaped hole on the right.
   controlCenter: ({ className }: GlyphProps) => (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden>
-      <circle cx="6.5" cy="7.5" r="3.3" fill="none" stroke="currentColor" strokeWidth="2" />
-      <rect x="11.5" y="4.6" width="10" height="5.8" rx="2.9" fill="currentColor" />
-      <rect x="2.5" y="13.6" width="10" height="5.8" rx="2.9" fill="currentColor" />
-      <circle cx="17.5" cy="16.5" r="3.3" fill="none" stroke="currentColor" strokeWidth="2" />
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
+      <rect x="4.65" y="2.65" width="14.7" height="8.7" rx="4.35" fill="none" stroke="currentColor" strokeWidth="1.3" />
+      <circle cx="9" cy="7" r="2.45" />
+      <path fillRule="evenodd" d="M9.2 12.8h5.6a4.2 4.2 0 0 1 0 8.4H9.2a4.2 4.2 0 0 1 0-8.4zM15 14.55a2.45 2.45 0 1 0 0 4.9 2.45 2.45 0 0 0 0-4.9z" />
     </svg>
   ),
   folder: ({ className }: GlyphProps) => (

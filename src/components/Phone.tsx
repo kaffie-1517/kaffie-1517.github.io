@@ -27,7 +27,7 @@ export function Phone() {
         <span suppressHydrationWarning>{time}</span>
         <span className="flex items-center gap-1.5">
           <Glyph.signal className="h-[15px] w-[17px]" />
-          <Glyph.wifi className="h-[15px] w-[15px]" />
+          <Glyph.wifi className="h-[15px] w-[18px]" />
           <span aria-hidden className="relative h-[12px] w-[25px] rounded-[4px] border border-white/50 p-[1.5px]">
             <span className="block h-full w-[80%] rounded-[2px] bg-white" />
           </span>
