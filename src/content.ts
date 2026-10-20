@@ -43,6 +43,7 @@ export type Project = {
   links: { label: string; url: string }[];
   colors: [string, string];
   glyph: string;
+  logo?: string; // the project's own icon, when it has one
 };
 
 export const projects: Project[] = [
@@ -57,8 +58,9 @@ export const projects: Project[] = [
     metric: "Used by 2 doctors so far",
     stack: [],
     links: [],
-    colors: ["#0f766e", "#5eead4"],
+    colors: ["#0b3d91", "#1b86ee"],
     glyph: "✚",
+    logo: "/logos/medscribe.svg",
   },
   {
     id: "reframe",
@@ -79,6 +81,7 @@ export const projects: Project[] = [
     ],
     colors: ["#2563eb", "#7dd3fc"],
     glyph: "R",
+    logo: "/logos/reframe.png",
   },
   {
     id: "edge",

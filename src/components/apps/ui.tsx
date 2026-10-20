@@ -114,13 +114,19 @@ export function Chips({ items }: { items: string[] }) {
   );
 }
 
-export function Badge({ colors, glyph, large }: { colors: [string, string]; glyph: string; large?: boolean }) {
+export function Badge({ colors, glyph, logo, large }: { colors: [string, string]; glyph: string; logo?: string; large?: boolean }) {
+  const size = large ? "h-24 w-24 text-4xl" : "h-14 w-14 text-2xl";
+  if (logo)
+    return (
+      <span className={`relative grid shrink-0 place-items-center overflow-hidden rounded-[23%] bg-[#0b1220] shadow-[0_6px_14px_rgba(0,0,0,0.35)] ring-1 ring-white/15 ${size}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={logo} alt="" draggable={false} className="h-full w-full object-cover" />
+      </span>
+    );
   return (
     <span
       style={{ background: `linear-gradient(160deg, ${colors[1]}, ${colors[0]})` }}
-      className={`relative grid shrink-0 place-items-center overflow-hidden rounded-[23%] font-semibold text-white shadow-[0_6px_14px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.35)] ${
-        large ? "h-24 w-24 text-4xl" : "h-14 w-14 text-2xl"
-      }`}
+      className={`relative grid shrink-0 place-items-center overflow-hidden rounded-[23%] font-semibold text-white shadow-[0_6px_14px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.35)] ${size}`}
     >
       {glyph}
     </span>

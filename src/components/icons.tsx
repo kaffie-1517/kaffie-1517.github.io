@@ -3,29 +3,41 @@
 import { useEffect, useId, useState } from "react";
 import type { AppId } from "@/content";
 
-// macOS-style app icons, drawn here as SVG (no Apple artwork is bundled).
-// Ids from useId keep gradients unique per instance: a hidden duplicate id (desktop vs phone) blanks the fill.
+// macOS Tahoe icons in the Dark appearance: a dark glassy tile with a coloured glyph. Drawn here as SVG
+// (no Apple artwork is bundled). Ids from useId keep gradients unique per instance: a hidden duplicate id
+// (desktop vs phone) would blank the fill.
 
-function Squircle({ children, defs }: { children: React.ReactNode; defs?: React.ReactNode }) {
+const FONT = "-apple-system, BlinkMacSystemFont, sans-serif";
+
+function DarkTile({ children, defs }: { children: React.ReactNode; defs?: React.ReactNode }) {
   return (
-    <svg viewBox="0 0 100 100" className="h-full w-full drop-shadow-[0_6px_10px_rgba(0,0,0,0.35)]">
+    <svg viewBox="0 0 100 100" className="h-full w-full drop-shadow-[0_6px_10px_rgba(0,0,0,0.4)]">
       {defs && <defs>{defs}</defs>}
+      <rect x="4" y="4" width="92" height="92" rx="22" fill="url(#tile-dark)" />
       {children}
-      {/* top sheen, the same on every icon */}
-      <rect x="4" y="4" width="92" height="92" rx="22" fill="url(#icon-sheen)" />
-      <rect x="4.5" y="4.5" width="91" height="91" rx="21.5" fill="none" stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
+      {/* glass rim: bright at the top, fading down */}
+      <rect x="4.6" y="4.6" width="90.8" height="90.8" rx="21.4" fill="none" stroke="url(#tile-rim)" strokeWidth="1.2" />
     </svg>
   );
 }
 
-// Shared sheen gradient, rendered once in the page.
+// Shared gradients, rendered once in the page.
 export function IconDefs() {
   return (
     <svg width="0" height="0" className="absolute" aria-hidden>
       <defs>
-        <linearGradient id="icon-sheen" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="white" stopOpacity="0.22" />
-          <stop offset="0.45" stopColor="white" stopOpacity="0" />
+        <linearGradient id="tile-dark" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#3b3b40" />
+          <stop offset="1" stopColor="#1b1b1e" />
+        </linearGradient>
+        <linearGradient id="tile-rim" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="white" stopOpacity="0.45" />
+          <stop offset="0.5" stopColor="white" stopOpacity="0.08" />
+          <stop offset="1" stopColor="white" stopOpacity="0.18" />
+        </linearGradient>
+        <linearGradient id="glyph-blue" gradientUnits="userSpaceOnUse" x1="0" y1="15" x2="0" y2="85">
+          <stop offset="0" stopColor="#5fb2ff" />
+          <stop offset="1" stopColor="#1f6fff" />
         </linearGradient>
       </defs>
     </svg>
@@ -33,72 +45,62 @@ export function IconDefs() {
 }
 
 function FinderIcon() {
-  const a = useId();
-  const b = useId();
+  const blue = useId();
+  const dark = useId();
+  // Right part of the face is blue; features are blue on the dark side and dark on the blue side.
+  const region = "M57 4C52 18 49 30 48 41c-.4 4 1.6 6.5 5.5 6.5H56c-1.6 12-1.4 26 1 38.5L59 96h15a22 22 0 0 0 22-22V26A22 22 0 0 0 74 4z";
+  const features = (
+    <>
+      <rect x="30" y="29" width="6.5" height="17" rx="3.25" />
+      <rect x="63.5" y="29" width="6.5" height="17" rx="3.25" />
+      <path d="M23 63c16 13 38 13 54-2" strokeWidth="5.5" strokeLinecap="round" fill="none" />
+    </>
+  );
   return (
-    <Squircle
+    <DarkTile
       defs={
         <>
-          <linearGradient id={a} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#1ab3fb" />
-            <stop offset="1" stopColor="#1167e8" />
-          </linearGradient>
-          <linearGradient id={b} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#f4f8fd" />
-            <stop offset="1" stopColor="#c9dcf3" />
-          </linearGradient>
+          <clipPath id={blue}>
+            <path d={region} />
+          </clipPath>
+          <clipPath id={dark}>
+            <path d={`M0 0H100V100H0Z ${region}`} clipRule="evenodd" />
+          </clipPath>
         </>
       }
     >
-      <rect x="4" y="4" width="92" height="92" rx="22" fill={`url(#${b})`} />
-      {/* left half with the profile edge */}
-      <path d="M26 4h28c-4 10-8 22-9 34-.4 4 1 6 5 6h4c-1 10-1 20 1 30 1 7 3 14 6 22H26A22 22 0 0 1 4 74V26A22 22 0 0 1 26 4z" fill={`url(#${a})`} />
-      <rect x="30" y="30" width="5" height="13" rx="2.5" fill="#0b2a55" />
-      <rect x="66" y="30" width="5" height="13" rx="2.5" fill="#0b2a55" />
-      <path d="M27 64c13 9 33 9 46 0" stroke="#0b2a55" strokeWidth="4.5" fill="none" strokeLinecap="round" />
-    </Squircle>
+      <path d={region} fill="url(#glyph-blue)" />
+      <g clipPath={`url(#${dark})`} fill="#3d9bff" stroke="#3d9bff">
+        {features}
+      </g>
+      <g clipPath={`url(#${blue})`} fill="#1b1b1e" stroke="#1b1b1e">
+        {features}
+      </g>
+    </DarkTile>
   );
 }
 
 function AppStoreIcon() {
-  const a = useId();
   return (
-    <Squircle
-      defs={
-        <linearGradient id={a} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#1fc8ff" />
-          <stop offset="1" stopColor="#0d64f0" />
-        </linearGradient>
-      }
-    >
-      <rect x="4" y="4" width="92" height="92" rx="22" fill={`url(#${a})`} />
-      <g stroke="white" strokeWidth="7.5" strokeLinecap="round" fill="none">
-        <path d="M43 26l22 39" />
-        <path d="M57 26L35 65" />
-        <path d="M24 56h52" />
+    <DarkTile>
+      <g stroke="url(#glyph-blue)" strokeWidth="7.5" strokeLinecap="round" fill="none">
+        <path d="M44 22l24 44" />
+        <path d="M56 22L32 66" />
+        <path d="M23 56h54" />
       </g>
-    </Squircle>
+    </DarkTile>
   );
 }
 
 function NotesIcon() {
-  const a = useId();
   return (
-    <Squircle
-      defs={
-        <linearGradient id={a} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffe066" />
-          <stop offset="1" stopColor="#f7c512" />
-        </linearGradient>
-      }
-    >
-      <rect x="4" y="4" width="92" height="92" rx="22" fill="#fbfaf7" />
-      <path d="M26 4h48a22 22 0 0 1 22 22v4H4v-4A22 22 0 0 1 26 4z" fill={`url(#${a})`} />
-      <line x1="10" y1="31.5" x2="90" y2="31.5" stroke="#b9a35a" strokeWidth="1.4" strokeDasharray="1.6 2.6" />
-      {[48, 62, 76].map((y) => (
-        <line key={y} x1="14" y1={y} x2="86" y2={y} stroke="#cfcfd4" strokeWidth="1.6" />
+    <DarkTile>
+      <path d="M26 4h48a22 22 0 0 1 22 22v5H4v-5A22 22 0 0 1 26 4z" fill="#ffd60a" />
+      <line x1="10" y1="33.5" x2="90" y2="33.5" stroke="#ffd60a" strokeOpacity="0.55" strokeWidth="1.4" strokeDasharray="1.6 2.6" />
+      {[50, 64, 78].map((y) => (
+        <line key={y} x1="15" y1={y} x2="85" y2={y} stroke="white" strokeOpacity="0.28" strokeWidth="1.8" />
       ))}
-    </Squircle>
+    </DarkTile>
   );
 }
 
@@ -106,55 +108,35 @@ function CalendarIcon() {
   // Live date, like the real dock icon.
   const [d, setD] = useState<Date | null>(null);
   useEffect(() => setD(new Date()), []);
-  const weekday = d ? d.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase() : "";
+  const weekday = d ? d.toLocaleDateString("en-US", { weekday: "short" }) : "";
   const day = d ? String(d.getDate()) : "";
   return (
-    <Squircle>
-      <rect x="4" y="4" width="92" height="92" rx="22" fill="#fbfbfd" />
-      <text x="50" y="30" textAnchor="middle" fontSize="15" fontWeight="600" fill="#ff3b30" fontFamily="-apple-system, BlinkMacSystemFont, sans-serif">
+    <DarkTile>
+      <text x="50" y="31" textAnchor="middle" fontSize="16" fontWeight="600" fill="#ff453a" fontFamily={FONT}>
         {weekday}
       </text>
-      <text x="50" y="78" textAnchor="middle" fontSize="50" fontWeight="300" fill="#1d1d1f" fontFamily="-apple-system, BlinkMacSystemFont, sans-serif">
+      <text x="50" y="79" textAnchor="middle" fontSize="50" fontWeight="300" fill="white" fontFamily={FONT}>
         {day}
       </text>
-    </Squircle>
+    </DarkTile>
   );
 }
 
 function TerminalIcon() {
-  const a = useId();
   return (
-    <Squircle
-      defs={
-        <linearGradient id={a} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#4a4a4f" />
-          <stop offset="1" stopColor="#1c1c1f" />
-        </linearGradient>
-      }
-    >
-      <rect x="4" y="4" width="92" height="92" rx="22" fill="#d9d9de" />
-      <rect x="10" y="12" width="80" height="76" rx="11" fill={`url(#${a})`} />
-      <path d="M22 34l13 9-13 9" stroke="white" strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <line x1="40" y1="56" x2="56" y2="56" stroke="white" strokeWidth="5" strokeLinecap="round" />
-    </Squircle>
+    <DarkTile>
+      <path d="M24 27l14 10-14 10" stroke="white" strokeWidth="5.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <line x1="45" y1="49" x2="60" y2="49" stroke="white" strokeWidth="5.5" strokeLinecap="round" />
+    </DarkTile>
   );
 }
 
 function MailIcon() {
-  const a = useId();
   return (
-    <Squircle
-      defs={
-        <linearGradient id={a} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#4fc3ff" />
-          <stop offset="1" stopColor="#1a6ff2" />
-        </linearGradient>
-      }
-    >
-      <rect x="4" y="4" width="92" height="92" rx="22" fill={`url(#${a})`} />
-      <rect x="18" y="28" width="64" height="44" rx="6" fill="white" />
-      <path d="M20 31l30 22 30-22" stroke="#9fc4f5" strokeWidth="3.5" fill="none" strokeLinejoin="round" />
-    </Squircle>
+    <DarkTile>
+      <rect x="20" y="30" width="60" height="41" rx="7" fill="url(#glyph-blue)" />
+      <path d="M22.5 34l27.5 20 27.5-20" stroke="#1b1b1e" strokeWidth="3.5" fill="none" strokeLinejoin="round" strokeLinecap="round" />
+    </DarkTile>
   );
 }
 
@@ -187,6 +169,14 @@ export function BrandTile({ id }: { id: "github" | "linkedin" | "youtube" | "blo
 }
 
 type GlyphProps = { className?: string };
+
+// Annular sector (a band of the Wi-Fi fan) centred on (cx, cy), spanning 45° either side of straight up.
+function fan(cx: number, cy: number, r1: number, r2: number) {
+  const a = Math.PI / 4;
+  const pt = (r: number, sign: number) => `${(cx + sign * r * Math.sin(a)).toFixed(2)} ${(cy - r * Math.cos(a)).toFixed(2)}`;
+  if (r1 === 0) return `M${cx} ${cy}L${pt(r2, -1)}A${r2} ${r2} 0 0 1 ${pt(r2, 1)}Z`;
+  return `M${pt(r1, -1)}L${pt(r2, -1)}A${r2} ${r2} 0 0 1 ${pt(r2, 1)}L${pt(r1, 1)}A${r1} ${r1} 0 0 0 ${pt(r1, -1)}Z`;
+}
 
 export const Glyph = {
   apple: ({ className }: GlyphProps) => (
@@ -222,8 +212,14 @@ export const Glyph = {
     </svg>
   ),
   wifi: ({ className }: GlyphProps) => (
-    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
-      <path d="M12 18.5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM5.6 13.6a9 9 0 0 1 12.8 0l-1.8 1.8a6.5 6.5 0 0 0-9.2 0zM2 10a14 14 0 0 1 20 0l-1.8 1.8a11.5 11.5 0 0 0-16.4 0z" />
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" aria-hidden>
+      {[
+        [0, 4.2],
+        [6.6, 11],
+        [13.4, 17.8],
+      ].map(([r1, r2]) => (
+        <path key={r2} d={fan(12, 20.5, r1, r2)} />
+      ))}
     </svg>
   ),
   signal: ({ className }: GlyphProps) => (
@@ -240,12 +236,13 @@ export const Glyph = {
       <path d="M15.5 15.5L21 21" />
     </svg>
   ),
+  // SF "switch.2": two toggles, knob left on top and right below.
   controlCenter: ({ className }: GlyphProps) => (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
-      <rect x="2.5" y="5" width="19" height="6" rx="3" />
-      <circle cx="18.5" cy="8" r="1.6" fill="currentColor" stroke="none" />
-      <rect x="2.5" y="13" width="19" height="6" rx="3" />
-      <circle cx="5.5" cy="16" r="1.6" fill="currentColor" stroke="none" />
+    <svg viewBox="0 0 24 24" className={className} aria-hidden>
+      <circle cx="6.5" cy="7.5" r="3.3" fill="none" stroke="currentColor" strokeWidth="2" />
+      <rect x="11.5" y="4.6" width="10" height="5.8" rx="2.9" fill="currentColor" />
+      <rect x="2.5" y="13.6" width="10" height="5.8" rx="2.9" fill="currentColor" />
+      <circle cx="17.5" cy="16.5" r="3.3" fill="none" stroke="currentColor" strokeWidth="2" />
     </svg>
   ),
   folder: ({ className }: GlyphProps) => (

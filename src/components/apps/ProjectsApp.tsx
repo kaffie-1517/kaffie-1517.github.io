@@ -130,7 +130,7 @@ function Hero({ onSelect }: { onSelect: (p: Project) => void }) {
             <p className="mt-4 text-[15px] leading-relaxed text-white/85">{p.summary}</p>
           </div>
           <div className="relative mt-6 flex items-center gap-3">
-            <Badge colors={["#ffffff33", "#ffffff22"]} glyph={p.glyph} />
+            <Badge colors={["#ffffff33", "#ffffff22"]} glyph={p.glyph} logo={p.logo} />
             <div>
               <p className="font-semibold text-white">{p.name}</p>
               <p className="text-sm text-white/75">{p.metric ?? p.category}</p>
@@ -152,7 +152,7 @@ function Hero({ onSelect }: { onSelect: (p: Project) => void }) {
 function Card({ p, onClick }: { p: Project; onClick: () => void }) {
   return (
     <button onClick={onClick} className="group flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 text-left transition hover:bg-white/[0.07]">
-      <Badge colors={p.colors} glyph={p.glyph} />
+      <Badge colors={p.colors} glyph={p.glyph} logo={p.logo} />
       <div className="min-w-0">
         <p className="text-xs font-semibold uppercase tracking-[0.15em] text-zinc-500">{p.category}</p>
         <p className="mt-1 text-lg font-semibold leading-snug">{p.headline}</p>
@@ -173,7 +173,7 @@ function Detail({ project: p, onBack }: { project: Project; onBack: () => void }
       </button>
       <div className="flex items-center gap-5">
         <div className="h-24 w-24 shrink-0">
-          <Badge colors={p.colors} glyph={p.glyph} large />
+          <Badge colors={p.colors} glyph={p.glyph} logo={p.logo} large />
         </div>
         <div>
           <h1 className="text-3xl font-bold tracking-tight">{p.name}</h1>

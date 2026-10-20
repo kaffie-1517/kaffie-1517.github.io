@@ -83,7 +83,7 @@ export function Desktop() {
 
         <div className="flex min-w-0 flex-1 flex-col items-end">
           <p className="pointer-events-none mb-4 hidden font-mono text-sm italic text-white/45 xl:block">psst… try dragging things ✦</p>
-          <div className="grid grid-cols-[repeat(2,7rem)] gap-x-2 gap-y-[3vh]">
+          <div className="grid grid-cols-[repeat(2,7.5rem)] gap-x-2 gap-y-[3vh]">
             <span />
             <DesktopFile bounds={deskRef} label="me.png" photo onOpen={() => openApp("about")}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -166,14 +166,14 @@ function DesktopFile({
       onDoubleClick={onOpen}
       onKeyDown={(e) => e.key === "Enter" && onOpen()}
       aria-label={`${label}: double-click to open`}
-      className="group relative flex w-28 cursor-grab flex-col items-center gap-1 focus:outline-none active:cursor-grabbing"
+      className="group relative flex w-[7.5rem] cursor-grab flex-col items-center gap-1 focus:outline-none active:cursor-grabbing"
     >
       {/* Finder draws a rounded selection box behind the icon and an accent pill behind the name. */}
-      <span className="grid h-[84px] w-[84px] place-items-center rounded-[10px] group-focus:bg-black/25 group-focus:ring-1 group-focus:ring-white/20">
+      <span className="grid h-[96px] w-[96px] place-items-center rounded-[12px] group-focus:bg-black/25 group-focus:ring-1 group-focus:ring-white/20">
         {photo ? (
-          <span className="h-[64px] w-[64px] overflow-hidden rounded-[4px] border-[2.5px] border-white bg-white shadow-[0_4px_12px_rgba(0,0,0,0.4)]">{children}</span>
+          <span className="h-[72px] w-[72px] overflow-hidden rounded-[4px] border-[2.5px] border-white bg-white shadow-[0_4px_12px_rgba(0,0,0,0.4)]">{children}</span>
         ) : (
-          <span className="h-[68px] w-[68px]">{children}</span>
+          <span className="h-[84px] w-[84px]">{children}</span>
         )}
       </span>
       <span className="rounded-[5px] px-1.5 text-[13px] font-bold text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.6)] group-focus:bg-[var(--accent)] group-focus:[text-shadow:none]">
