@@ -58,7 +58,10 @@ export function Window({ title, rect, z, focused, bounds, onFocus, onClose, chil
       {/* Invisible title bar: drag to move, double-click to maximise. */}
       <div
         className="absolute inset-x-0 top-0 z-10 h-11 cursor-grab active:cursor-grabbing"
-        onPointerDown={(e) => controls.start(e)}
+        onPointerDown={(e) => {
+          e.preventDefault(); // stops the drag from selecting text inside the window
+          controls.start(e);
+        }}
         onDoubleClick={toggleMax}
       />
       <div className="group absolute left-4 top-4 z-20 flex gap-2" onPointerDown={(e) => e.stopPropagation()}>

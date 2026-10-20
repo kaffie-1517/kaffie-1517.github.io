@@ -21,7 +21,8 @@ export function Phone() {
   }, []);
 
   return (
-    <div className="wallpaper flex min-h-dvh flex-col px-5 pb-32 pt-3 text-zinc-100">
+    <div className="wallpaper min-h-dvh text-zinc-100">
+      <div className="mx-auto flex max-w-md flex-col px-5 pb-32 pt-3">
       <div className="mb-4 flex items-center justify-between px-2 text-[15px] font-semibold">
         <span suppressHydrationWarning>{time}</span>
         <Glyph.wifi className="h-4 w-4" />
@@ -72,7 +73,9 @@ export function Phone() {
         })}
       </div>
 
-      <nav className="fixed inset-x-3 bottom-3 z-40 flex justify-around rounded-[32px] border border-white/10 bg-white/10 px-3 py-3 backdrop-blur-2xl">
+      </div>
+
+      <nav className="fixed inset-x-3 bottom-3 z-40 mx-auto flex max-w-[420px] justify-around rounded-[32px] border border-white/10 bg-white/10 px-3 py-3 backdrop-blur-2xl">
         {DOCK.map((id) => (
           <button key={id} aria-label={`Open ${label(id)}`} onClick={() => setApp(id)} className="h-[60px] w-[60px]">
             <AppIcon id={id} />
