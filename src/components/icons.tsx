@@ -242,14 +242,6 @@ export const Glyph = {
       <path d="M15.5 15.5L21 21" />
     </svg>
   ),
-  // SF "switch.2": an outlined toggle with its knob on the left, above a solid toggle with a knob-shaped hole on the right.
-  controlCenter: ({ className }: GlyphProps) => (
-    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden>
-      <rect x="4.65" y="2.65" width="14.7" height="8.7" rx="4.35" fill="none" stroke="currentColor" strokeWidth="1.3" />
-      <circle cx="9" cy="7" r="2.45" />
-      <path fillRule="evenodd" d="M9.2 12.8h5.6a4.2 4.2 0 0 1 0 8.4H9.2a4.2 4.2 0 0 1 0-8.4zM15 14.55a2.45 2.45 0 1 0 0 4.9 2.45 2.45 0 0 0 0-4.9z" />
-    </svg>
-  ),
   folder: ({ className }: GlyphProps) => (
     <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden>
       <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z" />

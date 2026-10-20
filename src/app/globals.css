@@ -25,14 +25,20 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Tahoe-style wallpaper: deep blue sky, a lighter curved wave with a bright rim along its edge.
+/* macOS Tahoe "Dark" wallpaper (from this Mac's system wallpapers). The gradient underneath shows while it loads.
    Glass needs something like this behind it to bend. */
 .wallpaper {
   background:
-    radial-gradient(ellipse 125% 80% at 108% 108%, #8f9ee4 0 50%, rgba(220, 228, 255, 0.9) 50.25%, rgba(160, 175, 240, 0.35) 51.2%, transparent 54%),
-    radial-gradient(60% 50% at 10% 15%, rgba(98, 54, 220, 0.55), transparent 70%),
-    radial-gradient(50% 45% at 85% 25%, rgba(40, 70, 210, 0.5), transparent 70%),
-    linear-gradient(170deg, #241aa0 0%, #10208c 40%, #0b1a72 62%, #1a2a8e 100%);
+    url("/wallpaper/tahoe-dark.jpg") center 32% / cover no-repeat,
+    linear-gradient(170deg, #0a0a3a 0%, #3b2bb8 40%, #1a2fb0 70%, #0b1a72 100%);
+}
+@media (max-width: 767px) {
+  .wallpaper {
+    background:
+      url("/wallpaper/tahoe-dark-sm.jpg") 62% center / cover no-repeat,
+      linear-gradient(170deg, #0a0a3a 0%, #3b2bb8 40%, #1a2fb0 70%, #0b1a72 100%);
+    background-attachment: fixed;
+  }
 }
 
 @layer components {

@@ -134,7 +134,6 @@ export function MenuBar({
           </span>
         </span>
         <Glyph.wifi className="h-[15px] w-[18px]" />
-        <Glyph.controlCenter className="h-[17px] w-[17px]" />
         <time suppressHydrationWarning className="tabular-nums">
           {stamp}
         </time>
