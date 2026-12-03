@@ -14,8 +14,8 @@
   <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)">
   <script>try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="main.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="main.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,8 +30,9 @@
         Bangalore, India<span aria-hidden="true"> · </span><span data-clock></span>
       </div>
     </div>
+    <p class="tldr">TL;DR</p>
     <h1 id="hi">I build backend, cloud and AI systems, and run them in production.</h1>
-    <p class="lead">Software engineer. Previously SDE (Infra) at HFCL, where I shipped Helm deploys to EKS across 250+ microservices. I contribute to CNCF open source and write about what I learn.</p>
+    <p class="lead">Software engineer with 2 years of experience. At HFCL I ran Kubernetes and AWS serverless infrastructure for 250+ microservices and 5,000+ users. I was an LFX mentee on CNCF Volcano, contribute to Drasi (a CNCF project created by Microsoft), and write about what I learn.</p>
     <div class="actions">
       <a class="btn primary" href="#contact">Get in touch</a>
       <a class="btn" href="projects.html">See projects <span aria-hidden="true">→</span></a>
@@ -42,14 +43,28 @@
     <h2 id="exp">Experience</h2>
     <ul class="rows">
       <li class="row">
+        <img class="logo" src="assets/logos/cncf.png" alt="" width="40" height="40">
+        <div>
+          <div class="row-head"><h3>CNCF · LFX Mentorship</h3><time>Mar – May 2026 · 3 mos</time></div>
+          <div class="role">Mentee, Volcano-global (Term 1 2026)</div>
+          <ul>
+            <li>Built a Go (Ginkgo) end-to-end test suite for Kubernetes multi-cluster scheduling: vcjob, hyperjob and data-dependency.</li>
+            <li>Set up reproducible Kind + Karmada environments that run the suite in GitHub Actions CI to gate upstream PRs.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="row">
         <img class="logo" src="assets/logos/hfcl.jpg" alt="" width="40" height="40">
         <div>
           <div class="row-head"><h3>HFCL</h3><time>Jun 2024 – Feb 2026</time></div>
           <div class="role">SDE (Infra)</div>
           <ul>
-            <li>Helm deploys to Kubernetes (EKS) across 250+ microservices serving 5,000+ users.</li>
-            <li>Serverless layer (Lambda, SQS, S3, Step Functions, DynamoDB) as code with SAM/CloudFormation; bi-weekly releases through GitHub Actions.</li>
-            <li>Grafana dashboards and Prometheus alerts; warm-standby DR across 2 sites.</li>
+            <li>Deployed services to Kubernetes (EKS) with Helm, handling configuration changes and log-based debugging across 250+ microservices serving 5,000+ users.</li>
+            <li>Built Grafana dashboards and Prometheus alerts for pod and service health, with CloudWatch for AWS services.</li>
+            <li>Maintained the serverless layer (Lambda, SQS, S3, Step Functions, DynamoDB) as code with AWS SAM and CloudFormation, shipping bi-weekly releases through GitHub Actions with sanity tests gating every deploy.</li>
+            <li>Maintained warm-standby disaster recovery across 2 sites with DNS-based failover and controlled failback.</li>
+            <li>Built Python and Bash automation for health checks and backup verification; used Terraform for dev test environments.</li>
+            <li>Maintained SQS call queues with VIP prioritization and event-driven Lambda processing for the SIP voice platform.</li>
           </ul>
         </div>
       </li>
@@ -58,15 +73,10 @@
         <div>
           <div class="row-head"><h3>HFCL</h3><time>Jan 2024 – Jun 2024</time></div>
           <div class="role">Graduate Engineer Trainee</div>
-          <p>Linux incident troubleshooting; cron-driven Bash scripts for disk and log rotation.</p>
-        </div>
-      </li>
-      <li class="row">
-        <img class="logo" src="assets/logos/cncf.png" alt="" width="40" height="40">
-        <div>
-          <div class="row-head"><h3>CNCF · LFX Mentorship</h3><time>Term 1 2026</time></div>
-          <div class="role">Mentee, Volcano-global</div>
-          <p>Go (Ginkgo) end-to-end tests for Kubernetes multi-cluster scheduling on Kind + Karmada.</p>
+          <ul>
+            <li>Troubleshot Linux servers during incidents: failed systemd services, runaway processes and port issues.</li>
+            <li>Wrote cron-driven Bash scripts for disk alerts, log rotation and old-file cleanup, preventing disk-full outages.</li>
+          </ul>
         </div>
       </li>
     </ul>
@@ -102,13 +112,31 @@
           <div class="role">Core team · led the region's first DevFest</div>
         </div>
       </li>
-      <li class="row no-logo">
+      <li class="row">
+        <div class="logo" aria-hidden="true" style="display:grid;place-items:center;font-weight:600;color:#b45309">★</div>
         <div>
-          <ul>
-            <li>Judge and mentor, Polaris Demo Day 2026</li>
-            <li>Open-source mentor for ~30 students across 2 cohorts</li>
-            <li>Amazon ML Challenge 2026: team in the top 200 of 4,000+</li>
-          </ul>
+          <div class="row-head"><h3>Polaris Demo Day</h3><time>2026</time></div>
+          <div class="role">Judge and mentor</div>
+        </div>
+      </li>
+      <li class="row">
+        <div class="logo" aria-hidden="true" style="display:grid;place-items:center;font-weight:600;color:#1f6f4a">⌥</div>
+        <div>
+          <div class="row-head"><h3>Open-source mentoring</h3><time>2 cohorts</time></div>
+          <div class="role">Mentor to ~30 students</div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="reveal" aria-labelledby="awards">
+    <h2 id="awards">Achievements</h2>
+    <ul class="rows">
+      <li class="row">
+        <div class="logo" aria-hidden="true" style="display:grid;place-items:center;font-weight:600;color:#c2410c">ML</div>
+        <div>
+          <div class="row-head"><h3>Amazon ML Challenge</h3><time>2026</time></div>
+          <div class="role">Team placed in the top 200 of 4,000+ nationwide</div>
         </div>
       </li>
     </ul>

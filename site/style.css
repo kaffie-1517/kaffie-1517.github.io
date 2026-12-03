@@ -61,6 +61,7 @@ p { color: var(--muted); }
 .text-link:hover { text-decoration-color: var(--accent); }
 
 /* ---------- intro ---------- */
+.tldr { font: 500 12px var(--mono); letter-spacing: .12em; color: var(--subtle); margin-bottom: 8px; }
 .intro { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; }
 .intro-top { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
 .avatar { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: var(--surface); border: 1px solid var(--border); }
@@ -88,7 +89,7 @@ a.row:hover, .row:has(a.stretch:hover) { background: var(--surface); }
 .row { position: relative; }
 .stretch { text-decoration: none; }
 .stretch::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
-.logo { width: 40px; height: 40px; border-radius: 10px; object-fit: contain; background: #fff; border: 1px solid var(--border); padding: 5px; }
+.logo { font-size: 14px; width: 40px; height: 40px; border-radius: 10px; object-fit: contain; background: #fff; border: 1px solid var(--border); padding: 5px; }
 .row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .row-head time, .row-head .when { font: 13px var(--mono); color: var(--subtle); white-space: nowrap; }
 .role { font-size: 14.5px; color: var(--muted); }
