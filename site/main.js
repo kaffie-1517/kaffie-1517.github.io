@@ -51,7 +51,7 @@
 
   // Roles start open on wide screens and folded on phones.
   if (matchMedia("(min-width: 720px)").matches) {
-    document.querySelectorAll("details.more").forEach((d) => { d.open = true; });
+    document.querySelectorAll("details.fold").forEach((d) => { d.open = true; });
   }
 
   const year = document.querySelector("[data-year]");
