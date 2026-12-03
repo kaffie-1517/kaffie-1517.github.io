@@ -123,7 +123,7 @@ a.row:hover, .row:has(a.stretch:hover) { background: var(--surface); }
 
 /* ---------- open source repos ---------- */
 .oss-list { list-style: none; }
-.oss-list > li { border-bottom: 1px solid var(--border); }
+.oss-list > li:not(:last-child) { border-bottom: 1px solid var(--border); }
 .oss summary { display: grid; grid-template-columns: 40px 1fr 32px; gap: 14px; align-items: start; padding: 20px 0; cursor: pointer; list-style: none; }
 .oss summary::-webkit-details-marker { display: none; }
 .oss h3 { font-size: 17px; font-weight: 500; }
