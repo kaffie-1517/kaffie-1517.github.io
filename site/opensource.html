@@ -14,8 +14,8 @@
   <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)">
   <script>try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
-  <link rel="stylesheet" href="style.css?v=12">
-  <script src="main.js?v=12" defer></script>
+  <link rel="stylesheet" href="style.css?v=13">
+  <script src="main.js?v=13" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -28,38 +28,80 @@
   </section>
 
   <section class="reveal" aria-label="Projects I contribute to">
-    <ul class="rows">
-      <li class="row">
-        <img class="logo" src="assets/logos/volcano.png" alt="" width="40" height="40">
-        <div>
-          <div class="row-head"><h3><a class="stretch" href="https://mentorship.linuxfoundation.org/programs/f0658f64-42f9-4301-8c2c-9ad7d3328638">Volcano-global <span class="arrow" aria-hidden="true">↗</span></a></h3><span class="when">CNCF · LFX Term 1 2026</span></div>
-          <p>Multi-cluster batch scheduling on Kubernetes. As an LFX mentee I wrote a Go (Ginkgo) end-to-end test suite that runs on Kind + Karmada.</p>
-          <ul class="tags"><li>Go</li><li>Ginkgo</li><li>Kubernetes</li><li>Karmada</li></ul>
-        </div>
+    <ul class="oss-list">
+      <li>
+        <details class="oss">
+          <summary>
+            <img class="logo" src="assets/logos/volcano.png" alt="" width="40" height="40">
+            <div>
+              <h3><a href="https://github.com/volcano-sh/volcano-global"><span class="owner">volcano-sh/</span>volcano-global</a></h3>
+              <p>A federation scheduler for multi-cluster Kubernetes, built on Volcano and Karmada.</p>
+            </div>
+            <span class="chev-btn" aria-hidden="true"><i></i></span>
+          </summary>
+          <div class="oss-body">
+            <p class="note">LFX Mentorship (CNCF), Term 1 2026. I built a Go (Ginkgo) end-to-end test suite for multi-cluster scheduling, running on Kind + Karmada in GitHub Actions CI.</p>
+            <ul class="prs">
+              <li><a href="https://mentorship.linuxfoundation.org/programs/f0658f64-42f9-4301-8c2c-9ad7d3328638"><span>LFX Mentorship program page</span><span class="pr-go" aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+        </details>
       </li>
-      <li class="row">
-        <img class="logo" src="assets/logos/drasi.png" alt="" width="40" height="40">
-        <div>
-          <div class="row-head"><h3><a class="stretch" href="https://github.com/drasi-project/drasi-core/pulls?q=is%3Apr+author%3Akaffie-1517">Drasi <span class="arrow" aria-hidden="true">↗</span></a></h3><span class="when">CNCF Sandbox · Rust</span></div>
-          <p>Change detection and reactive data processing, a CNCF project created by Microsoft. Merged PRs in CI and docs.</p>
-          <ul class="tags"><li>Rust</li><li>GitHub Actions</li><li>Docs</li></ul>
-        </div>
+      <li>
+        <details class="oss">
+          <summary>
+            <img class="logo" src="assets/logos/drasi.png" alt="" width="40" height="40">
+            <div>
+              <h3><a href="https://github.com/drasi-project/drasi-core"><span class="owner">drasi-project/</span>drasi-core</a></h3>
+              <p>Change detection and reactive data processing. A CNCF Sandbox project created by Microsoft, written in Rust.</p>
+            </div>
+            <span class="chev-btn" aria-hidden="true"><i></i></span>
+          </summary>
+          <div class="oss-body">
+            <p class="note">CI speed-ups, docs and a new set of scalar functions for the query engine.</p>
+            <ul class="prs">
+              <li><a href="https://github.com/drasi-project/drasi-core/pull/205"><span>fix: optimize ci-lint with caching, aligned triggers, and dependencies</span><span class="pr-go" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/drasi-project/drasi-core/pull/228"><span>query-perf readme update</span><span class="pr-go" aria-hidden="true">↗</span></a></li>
+              <li><a href="https://github.com/drasi-project/drasi-core/pull/218"><span>feat: add exponential functions to the Drasi scalar function library</span><span class="pr-go" aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+        </details>
       </li>
-      <li class="row">
-        <img class="logo" src="assets/logos/obmondo.png" alt="" width="40" height="40">
-        <div>
-          <div class="row-head"><h3><a class="stretch" href="https://github.com/Obmondo/kubeaid-cli/pull/134">Obmondo KubeAid CLI <span class="arrow" aria-hidden="true">↗</span></a></h3><span class="when">Go · Kubernetes</span></div>
-          <p>Default node-group labels for clusters created with the KubeAid CLI.</p>
-          <ul class="tags"><li>Go</li><li>Kubernetes</li></ul>
-        </div>
+      <li>
+        <details class="oss">
+          <summary>
+            <img class="logo" src="assets/logos/obmondo.png" alt="" width="40" height="40">
+            <div>
+              <h3><a href="https://github.com/Obmondo/kubeaid-cli"><span class="owner">Obmondo/</span>kubeaid-cli</a></h3>
+              <p>Operates the lifecycle of KubeAid-managed Kubernetes clusters, GitOps-native.</p>
+            </div>
+            <span class="chev-btn" aria-hidden="true"><i></i></span>
+          </summary>
+          <div class="oss-body">
+            <p class="note">Default node-group labels for clusters created with the CLI.</p>
+            <ul class="prs">
+              <li><a href="https://github.com/Obmondo/kubeaid-cli/pull/134"><span>feat: node-group default labels</span><span class="pr-go" aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+        </details>
       </li>
-      <li class="row">
-        <img class="logo" src="assets/logos/calcom.png" alt="" width="40" height="40">
-        <div>
-          <div class="row-head"><h3><a class="stretch" href="https://github.com/calcom/cal.diy/pull/30455">Cal.com <span class="arrow" aria-hidden="true">↗</span></a></h3><span class="when">TypeScript · bookings</span></div>
-          <p>Restored the charge-card mutation so hosts can charge no-show fees on bookings again.</p>
-          <ul class="tags"><li>TypeScript</li></ul>
-        </div>
+      <li>
+        <details class="oss">
+          <summary>
+            <img class="logo" src="assets/logos/calcom.png" alt="" width="40" height="40">
+            <div>
+              <h3><a href="https://github.com/calcom/cal.diy"><span class="owner">calcom/</span>cal.diy</a></h3>
+              <p>Scheduling infrastructure for absolutely everyone.</p>
+            </div>
+            <span class="chev-btn" aria-hidden="true"><i></i></span>
+          </summary>
+          <div class="oss-body">
+            <p class="note">Restored the charge-card action so hosts can charge no-show fees on bookings again.</p>
+            <ul class="prs">
+              <li><a href="https://github.com/calcom/cal.diy/pull/30455"><span>fix(bookings): restore charge card mutation for no-show fees</span><span class="pr-go" aria-hidden="true">↗</span></a></li>
+            </ul>
+          </div>
+        </details>
       </li>
     </ul>
   </section>

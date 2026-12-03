@@ -121,6 +121,31 @@ a.row:hover, .row:has(a.stretch:hover) { background: var(--surface); }
 .fold[open] .toggle::after { transform: translateY(1px) rotate(225deg); }
 .fold summary:hover .toggle { color: var(--accent); }
 
+/* ---------- open source repos ---------- */
+.oss-list { list-style: none; border-top: 1px solid var(--border); }
+.oss-list > li { border-bottom: 1px solid var(--border); }
+.oss summary { display: grid; grid-template-columns: 40px 1fr 32px; gap: 14px; align-items: start; padding: 20px 0; cursor: pointer; list-style: none; }
+.oss summary::-webkit-details-marker { display: none; }
+.oss h3 { font-size: 17px; font-weight: 500; }
+.oss h3 a { text-decoration: none; position: relative; z-index: 1; }
+.oss h3 a:hover { color: var(--accent); }
+.owner { color: var(--subtle); font-weight: 400; }
+.oss summary p { font-size: 15px; margin-top: 4px; }
+.chev-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border); display: grid; place-items: center; color: var(--muted); transition: background .2s, color .2s; }
+.chev-btn i { width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .25s; }
+.oss[open] .chev-btn i { transform: translateY(2px) rotate(225deg); }
+.oss summary:hover .chev-btn, .oss[open] .chev-btn { background: var(--text); color: var(--bg); border-color: var(--text); }
+.oss-body { padding: 0 0 20px 54px; }
+.oss-body .note { color: var(--text); font-size: 15px; }
+.prs { list-style: none; margin-top: 10px; }
+.prs a { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-top: 1px dashed var(--border); font-size: 14.5px; color: var(--muted); text-decoration: none; }
+.prs a:hover { color: var(--text); }
+.pr-go { color: var(--subtle); }
+@media (max-width: 560px) {
+  .oss summary { grid-template-columns: 32px 1fr 30px; gap: 12px; }
+  .oss-body { padding-left: 44px; }
+}
+
 /* ---------- page header ---------- */
 .page-head { padding: 8px 0 12px; }
 .page-head p { margin-top: 10px; max-width: 56ch; }
