@@ -110,6 +110,17 @@ a.row:hover, .row:has(a.stretch:hover) { background: var(--surface); }
 
 .more { display: inline-block; margin-top: 14px; font-size: 14.5px; }
 
+/* ---------- expandable rows (experience) ---------- */
+.more summary { list-style: none; cursor: pointer; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary:focus-visible { outline-offset: 6px; }
+.toggle { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font: 12.5px var(--mono); color: var(--subtle); }
+.toggle::before { content: "Show details"; }
+.toggle::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.more[open] .toggle::before { content: "Hide details"; }
+.more[open] .toggle::after { transform: translateY(1px) rotate(225deg); }
+.more summary:hover .toggle { color: var(--accent); }
+
 /* ---------- page header ---------- */
 .page-head { padding: 8px 0 12px; }
 .page-head p { margin-top: 10px; max-width: 56ch; }

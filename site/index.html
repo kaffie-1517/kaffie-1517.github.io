@@ -14,8 +14,8 @@
   <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)">
   <script>try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
-  <link rel="stylesheet" href="style.css?v=9">
-  <script src="main.js?v=9" defer></script>
+  <link rel="stylesheet" href="style.css?v=10">
+  <script src="main.js?v=10" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,7 +32,7 @@
     </div>
     <p class="tldr">TL;DR</p>
     <h1 id="hi">I ship backend, cloud and AI products end to end, and keep them running.</h1>
-    <p class="lead">Software engineer with 2 years of experience building and running backend services: event-driven systems on AWS, APIs with FastAPI and Postgres, and Kubernetes deploys across 250+ microservices serving 5,000+ users. I build products people use, and I contribute to open source in the CNCF ecosystem and beyond.</p>
+    <p class="lead">Software engineer with 2 years of experience building and running backend services on AWS and Kubernetes. I ship products people use and contribute to CNCF open source.</p>
     <div class="actions">
       <a class="btn primary" href="#contact">Get in touch</a>
       <a class="btn" href="projects">See projects <span aria-hidden="true">→</span></a>
@@ -44,40 +44,47 @@
     <ul class="rows">
       <li class="row">
         <img class="logo" src="assets/logos/cncf.png" alt="" width="40" height="40">
-        <div>
-          <div class="row-head"><h3>CNCF · LFX Mentorship</h3><time>Mar – May 2026</time></div>
-          <div class="role">Mentee, Volcano-global (Term 1 2026)</div>
+        <details class="more">
+          <summary>
+            <div class="row-head"><h3>CNCF · LFX Mentorship</h3><time>Mar – May 2026</time></div>
+            <div class="role">Mentee, Volcano-global (Term 1 2026)</div>
+            <p>Built the end-to-end test suite for multi-cluster batch scheduling on Kubernetes.</p>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
           <ul>
-            <li>Built a Go (Ginkgo) end-to-end test suite for Kubernetes multi-cluster scheduling: vcjob, hyperjob and data-dependency.</li>
-            <li>Set up reproducible Kind + Karmada environments that run the suite in GitHub Actions CI to gate upstream PRs.</li>
+              <li>Go (Ginkgo) tests for vcjob, hyperjob and data-dependency, running on Kind + Karmada in GitHub Actions CI to gate upstream PRs.</li>
           </ul>
-        </div>
+        </details>
       </li>
       <li class="row">
         <img class="logo" src="assets/logos/hfcl.jpg" alt="" width="40" height="40">
-        <div>
-          <div class="row-head"><h3>HFCL</h3><time>Jun 2024 – Feb 2026</time></div>
-          <div class="role">SDE (Infra)</div>
+        <details class="more">
+          <summary>
+            <div class="row-head"><h3>HFCL</h3><time>Jun 2024 – Feb 2026</time></div>
+            <div class="role">SDE (Infra)</div>
+            <p>Ran Kubernetes and AWS serverless infrastructure for 250+ microservices serving 5,000+ users.</p>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
           <ul>
-            <li>Deployed services to Kubernetes (EKS) with Helm, handling configuration changes and log-based debugging across 250+ microservices serving 5,000+ users.</li>
-            <li>Built Grafana dashboards and Prometheus alerts for pod and service health, with CloudWatch for AWS services.</li>
-            <li>Maintained the serverless layer (Lambda, SQS, S3, Step Functions, DynamoDB) as code with AWS SAM and CloudFormation, shipping bi-weekly releases through GitHub Actions with sanity tests gating every deploy.</li>
-            <li>Maintained warm-standby disaster recovery across 2 sites with DNS-based failover and controlled failback.</li>
-            <li>Built Python and Bash automation for health checks and backup verification; used Terraform for dev test environments.</li>
-            <li>Maintained SQS call queues with VIP prioritization and event-driven Lambda processing for the SIP voice platform.</li>
+              <li>Helm deploys to EKS, with config changes and log-based debugging.</li>
+              <li>Serverless layer (Lambda, SQS, Step Functions, DynamoDB) as code with AWS SAM, shipped bi-weekly through GitHub Actions.</li>
+              <li>Grafana and Prometheus alerting, plus warm-standby disaster recovery across 2 sites.</li>
           </ul>
-        </div>
+        </details>
       </li>
       <li class="row">
         <img class="logo" src="assets/logos/hfcl.jpg" alt="" width="40" height="40">
-        <div>
-          <div class="row-head"><h3>HFCL</h3><time>Jan 2024 – Jun 2024</time></div>
-          <div class="role">Graduate Engineer Trainee</div>
+        <details class="more">
+          <summary>
+            <div class="row-head"><h3>HFCL</h3><time>Jan 2024 – Jun 2024</time></div>
+            <div class="role">Graduate Engineer Trainee</div>
+            <p>Linux incident response and automation.</p>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
           <ul>
-            <li>Troubleshot Linux servers during incidents: failed systemd services, runaway processes and port issues.</li>
-            <li>Wrote cron-driven Bash scripts for disk alerts, log rotation and old-file cleanup, preventing disk-full outages.</li>
+              <li>Debugged failed services and runaway processes; wrote cron Bash scripts that prevented disk-full outages.</li>
           </ul>
-        </div>
+        </details>
       </li>
     </ul>
   </section>
