@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Open source · Jasmeet Singh</title>
-  <meta name="description" content="Jasmeet Singh's open-source work: Volcano-global (CNCF, LFX) and Drasi (CNCF, created by Microsoft).">
+  <meta name="description" content="Jasmeet Singh's open-source work: Volcano-global (CNCF, LFX), Drasi (CNCF, created by Microsoft), Kubernetes Cluster Autoscaler, Cal.com and more.">
   <meta property="og:title" content="Jasmeet Singh · Software Engineer">
   <meta property="og:description" content="Backend, cloud and AI systems. CNCF open source. Ex-SDE (Infra) at HFCL.">
   <meta property="og:url" content="https://kaffie-1517.github.io/opensource.html">
@@ -14,8 +14,8 @@
   <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)">
   <script>try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
-  <link rel="stylesheet" href="style.css?v=7">
-  <script src="main.js?v=7" defer></script>
+  <link rel="stylesheet" href="style.css?v=8">
+  <script src="main.js?v=8" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -24,7 +24,7 @@
 
   <section class="page-head">
     <h1>Open source</h1>
-    <p>Cloud native projects I contribute to. Merged work only.</p>
+    <p>Projects I contribute to, from cloud native infrastructure to developer tools.</p>
   </section>
 
   <section class="reveal" aria-label="Projects I contribute to">
@@ -45,11 +45,44 @@
           <ul class="tags"><li>Rust</li><li>GitHub Actions</li><li>Docs</li></ul>
         </div>
       </li>
-      <li class="row no-logo">
+      <li class="row">
+        <img class="logo" src="assets/logos/obmondo.png" alt="" width="40" height="40">
         <div>
-          <div class="row-head"><h3><a class="stretch" href="https://github.com/Obmondo/kubeaid-cli/pull/134">Obmondo kubeaid-cli <span class="arrow" aria-hidden="true">↗</span></a></h3><span class="when">Go · Nov 2026</span></div>
-          <p>Default node-group labels for the KubeAid CLI.</p>
+          <div class="row-head"><h3><a class="stretch" href="https://github.com/Obmondo/kubeaid-cli/pull/134">Obmondo KubeAid CLI <span class="arrow" aria-hidden="true">↗</span></a></h3><span class="when">Go · Kubernetes</span></div>
+          <p>Default node-group labels for clusters created with the KubeAid CLI.</p>
           <ul class="tags"><li>Go</li><li>Kubernetes</li></ul>
+        </div>
+      </li>
+      <li class="row">
+        <img class="logo" src="assets/logos/kubernetes.png" alt="" width="40" height="40">
+        <div>
+          <div class="row-head"><h3><a class="stretch" href="https://github.com/kubernetes/autoscaler/pull/10673">Kubernetes Cluster Autoscaler <span class="arrow" aria-hidden="true">↗</span></a></h3><span class="when">Go · DigitalOcean provider</span></div>
+          <p>Stop the DigitalOcean provider from lowering a node pool's target size below the nodes that already exist.</p>
+          <ul class="tags"><li>Go</li><li>Kubernetes</li><li>Autoscaling</li></ul>
+        </div>
+      </li>
+      <li class="row">
+        <img class="logo" src="assets/logos/calcom.png" alt="" width="40" height="40">
+        <div>
+          <div class="row-head"><h3><a class="stretch" href="https://github.com/calcom/cal.diy/pull/30455">Cal.com <span class="arrow" aria-hidden="true">↗</span></a></h3><span class="when">TypeScript · bookings</span></div>
+          <p>Restored the charge-card mutation so hosts can charge no-show fees on bookings again.</p>
+          <ul class="tags"><li>TypeScript</li></ul>
+        </div>
+      </li>
+      <li class="row">
+        <img class="logo" src="assets/logos/infisical.png" alt="" width="40" height="40">
+        <div>
+          <div class="row-head"><h3><a class="stretch" href="https://github.com/Infisical/infisical/pull/9080">Infisical <span class="arrow" aria-hidden="true">↗</span></a></h3><span class="when">React · UI</span></div>
+          <p>Kept table row links inside their row in Safari.</p>
+          <ul class="tags"><li>React</li></ul>
+        </div>
+      </li>
+      <li class="row">
+        <img class="logo" src="assets/logos/kubeslice.png" alt="" width="40" height="40">
+        <div>
+          <div class="row-head"><h3><a class="stretch" href="https://github.com/kubeslice/kubeslice-controller/pull/263">KubeSlice <span class="arrow" aria-hidden="true">↗</span></a></h3><span class="when">Go · networking</span></div>
+          <p>Dynamic IPAM for the slice overlay network in the KubeSlice controller.</p>
+          <ul class="tags"><li>Go</li><li>Kubernetes</li><li>Networking</li></ul>
         </div>
       </li>
     </ul>
