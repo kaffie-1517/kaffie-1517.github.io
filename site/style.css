@@ -122,7 +122,7 @@ a.row:hover, .row:has(a.stretch:hover) { background: var(--surface); }
 .fold summary:hover .toggle { color: var(--accent); }
 
 /* ---------- open source repos ---------- */
-.oss-list { list-style: none; border-top: 1px solid var(--border); }
+.oss-list { list-style: none; }
 .oss-list > li { border-bottom: 1px solid var(--border); }
 .oss summary { display: grid; grid-template-columns: 40px 1fr 32px; gap: 14px; align-items: start; padding: 20px 0; cursor: pointer; list-style: none; }
 .oss summary::-webkit-details-marker { display: none; }
@@ -229,3 +229,5 @@ a.row:hover, .row:has(a.stretch:hover) { background: var(--surface); }
 }
 
 code { font: .9em var(--mono); padding: 1px 5px; border-radius: 5px; background: var(--bg); border: 1px solid var(--border); }
+.fold .row-head h3 a { position: relative; z-index: 1; text-decoration: none; }
+.fold .row-head h3 a:hover { color: var(--accent); }

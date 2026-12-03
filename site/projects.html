@@ -14,8 +14,8 @@
   <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)">
   <script>try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
-  <link rel="stylesheet" href="style.css?v=13">
-  <script src="main.js?v=13" defer></script>
+  <link rel="stylesheet" href="style.css?v=14">
+  <script src="main.js?v=14" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,7 +32,11 @@
       <li class="row">
         <img class="logo" src="assets/logos/medscribe.svg" alt="" width="40" height="40">
         <div>
-          <div class="row-head"><h3><a class="stretch" href="https://main.d1ow7vgijuiq1i.amplifyapp.com/">MedScribe <span class="arrow" aria-hidden="true">↗</span></a></h3><span class="when">AI · healthcare</span></div>
+          <details class="fold">
+            <summary>
+              <div class="row-head"><h3><a href="https://main.d1ow7vgijuiq1i.amplifyapp.com/">MedScribe <span class="arrow" aria-hidden="true">↗</span></a></h3><span class="when">AI · healthcare</span></div>
+              <span class="toggle" aria-hidden="true"></span>
+            </summary>
           <p>An ambient AI clinical scribe for doctors: it turns a Hinglish consultation into a structured prescription the doctor approves.</p>
           <ul>
             <li>Deterministic LLM guardrails: a fuzzy/phonetic resolver matches speech-mangled drug names to a verified drug database by confidence margin, plus a diagnosis cross-check for sound-alike errors.</li>
@@ -41,51 +45,77 @@
           <span class="metric">Used by 2 doctors so far</span>
           <ul class="tags"><li>Sarvam ASR</li><li>Amazon Bedrock</li><li>Strands Agents</li><li>Step Functions</li><li>Lambda</li><li>DynamoDB</li><li>React</li></ul>
           <div class="links"><a href="https://builder.aws.com/content/3JaxOj2NKULnODMXyL7iNVnJRwO/medscribe">Architecture write-up</a></div>
+          </details>
         </div>
       </li>
       <li class="row">
         <img class="logo" src="assets/logos/connections.svg" alt="" width="40" height="40">
         <div>
-          <div class="row-head"><h3><a class="stretch" href="https://know-your-connection-1.onrender.com/">Connections <span class="arrow" aria-hidden="true">↗</span></a></h3><span class="when">AI agents · graph DB</span></div>
+          <details class="fold">
+            <summary>
+              <div class="row-head"><h3><a href="https://know-your-connection-1.onrender.com/">Connections <span class="arrow" aria-hidden="true">↗</span></a></h3><span class="when">AI agents · graph DB</span></div>
+              <span class="toggle" aria-hidden="true"></span>
+            </summary>
           <p>A multi-agent personal CRM. Planner and scorer agents rank your LinkedIn network against a goal using multi-hop Cypher paths, vector search and web-checked facts, each with a cited reason, on per-user isolated FalkorDB graphs.</p>
           <ul class="tags"><li>FalkorDB</li><li>Cypher</li><li>FastAPI</li><li>React</li><li>Bedrock / OpenAI</li><li>Docker</li></ul>
           <div class="links"><a href="https://jasmeetsingh1517.medium.com/falkordb-6f6ab18db7f1">How I built it (Medium)</a></div>
+          </details>
         </div>
       </li>
       <li class="row">
         <img class="logo" src="assets/logos/reframe.png" alt="" width="40" height="40">
         <div>
-          <div class="row-head"><h3><a class="stretch" href="https://chromewebstore.google.com/detail/reframe-linkedin-messagin/mmapbabiapjdkdfafnppbbebnadpjcep">Reframe <span class="arrow" aria-hidden="true">↗</span></a></h3><span class="when">Chrome extension</span></div>
+          <details class="fold">
+            <summary>
+              <div class="row-head"><h3><a href="https://chromewebstore.google.com/detail/reframe-linkedin-messagin/mmapbabiapjdkdfafnppbbebnadpjcep">Reframe <span class="arrow" aria-hidden="true">↗</span></a></h3><span class="when">Chrome extension</span></div>
+              <span class="toggle" aria-hidden="true"></span>
+            </summary>
           <p>Turns LinkedIn's cramped chat box into a full-screen, two-column messenger. Zero data collection and zero network requests; it survives LinkedIn's in-page navigation.</p>
           <span class="metric">1,000+ installs · 10+ countries · 4.7★</span>
           <ul class="tags"><li>Manifest V3</li><li>JavaScript</li><li>CSS</li><li>Chrome APIs</li></ul>
           <div class="links"><a href="https://lnkd.in/p/dnGVxwEW">Launch post</a></div>
+          </details>
         </div>
       </li>
       <li class="row">
         <div class="logo" aria-hidden="true" style="display:grid;place-items:center;font-weight:600;color:#6d28d9">✓</div>
         <div>
-          <div class="row-head"><h3><a class="stretch" href="https://github.com/kaffie-1517/provenn-reimburse">ProveNN Reimburse <span class="arrow" aria-hidden="true">↗</span></a></h3><span class="when">Backend · multi-tenant</span></div>
+          <details class="fold">
+            <summary>
+              <div class="row-head"><h3><a href="https://github.com/kaffie-1517/provenn-reimburse">ProveNN Reimburse <span class="arrow" aria-hidden="true">↗</span></a></h3><span class="when">Backend · multi-tenant</span></div>
+              <span class="toggle" aria-hidden="true"></span>
+            </summary>
           <p>A multi-tenant reimbursement platform that stamps, hashes and verifies expense documents. Tenant comes from the signed JWT, never the request; a Postgres job queue on <code>FOR UPDATE SKIP LOCKED</code> with retries and stale-job recovery.</p>
           <span class="metric">37 tests against a real Postgres</span>
           <ul class="tags"><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>Next.js</li><li>Prometheus</li></ul>
+          </details>
         </div>
       </li>
       <li class="row">
         <div class="logo" aria-hidden="true" style="display:grid;place-items:center;font-weight:600;color:#047857">“</div>
         <div>
-          <div class="row-head"><h3><a class="stretch" href="https://github.com/kaffie-1517/voice">Relay <span class="arrow" aria-hidden="true">↗</span></a></h3><span class="when">AI · accessibility</span></div>
+          <details class="fold">
+            <summary>
+              <div class="row-head"><h3><a href="https://github.com/kaffie-1517/voice">Relay <span class="arrow" aria-hidden="true">↗</span></a></h3><span class="when">AI · accessibility</span></div>
+              <span class="toggle" aria-hidden="true"></span>
+            </summary>
           <p>A voice for people with aphasia. From a syllable, a tapped word or a fragment, it offers 3–4 complete sentences mid-sentence, speaks the chosen one in the person's own voice, and acts on requests like reminders.</p>
           <ul class="tags"><li>LLMs</li><li>Speech</li><li>Real-time UX</li></ul>
+          </details>
         </div>
       </li>
       <li class="row">
         <div class="logo" aria-hidden="true" style="display:grid;place-items:center;font-weight:600;color:#c2410c">◎</div>
         <div>
-          <div class="row-head"><h3><a class="stretch" href="https://github.com/kaffie-1517/Resource-Constrained-Edge-Observability-Stack--CI-CD-">Edge Observability Stack <span class="arrow" aria-hidden="true">↗</span></a></h3><span class="when">Observability</span></div>
+          <details class="fold">
+            <summary>
+              <div class="row-head"><h3><a href="https://github.com/kaffie-1517/Resource-Constrained-Edge-Observability-Stack--CI-CD-">Edge Observability Stack <span class="arrow" aria-hidden="true">↗</span></a></h3><span class="when">Observability</span></div>
+              <span class="toggle" aria-hidden="true"></span>
+            </summary>
           <p>Monitoring for a small robotic unit: app, database and dashboards on a module with 2 CPU cores and 500 MB of RAM. Swapped Prometheus for VictoriaMetrics and kept the whole stack under 300 MB. Built as a solution for Origin (formerly 10x Construction).</p>
           <span class="metric">−87.5% CPU</span>
           <ul class="tags"><li>VictoriaMetrics</li><li>Grafana</li><li>Docker Compose</li><li>CI/CD</li></ul>
+          </details>
         </div>
       </li>
     </ul>
