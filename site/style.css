@@ -85,6 +85,8 @@ p { color: var(--muted); }
   margin: 0 -14px; border-radius: 12px; text-decoration: none;
 }
 .row.no-logo { grid-template-columns: 1fr; }
+/* a row with just a title sits in the middle of its logo */
+.row:has(> div > .row-head:only-child) { align-items: center; }
 a.row:hover, .row:has(a.stretch:hover) { background: var(--surface); }
 .row { position: relative; }
 .stretch { text-decoration: none; }
