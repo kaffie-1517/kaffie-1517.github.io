@@ -231,3 +231,7 @@ a.row:hover, .row:has(a.stretch:hover) { background: var(--surface); }
 code { font: .9em var(--mono); padding: 1px 5px; border-radius: 5px; background: var(--bg); border: 1px solid var(--border); }
 .fold .row-head h3 a { position: relative; z-index: 1; text-decoration: none; }
 .fold .row-head h3 a:hover { color: var(--accent); }
+/* phones: date / category always sits under the title, so every row looks the same */
+@media (max-width: 560px) {
+  .row-head { flex-direction: column; align-items: flex-start; gap: 2px; }
+}
