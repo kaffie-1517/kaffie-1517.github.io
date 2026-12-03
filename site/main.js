@@ -16,12 +16,6 @@
     try { localStorage.setItem("theme", next); } catch {}
   });
 
-  // Hairline under the header once the page scrolls.
-  const head = document.querySelector(".site-head");
-  const onScroll = () => head?.classList.toggle("scrolled", window.scrollY > 4);
-  onScroll();
-  addEventListener("scroll", onScroll, { passive: true });
-
   // Local time in Bangalore.
   const clock = document.querySelector("[data-clock]");
   if (clock) {
