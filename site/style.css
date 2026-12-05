@@ -206,7 +206,9 @@ a.row:hover, .row:has(a.stretch:hover) { background: var(--surface); }
 @media (hover: none) { .dock-item::before { display: none; } }
 @media (max-width: 400px) {
   .dock .opt { display: none; }
-  .dock-item { width: 38px; height: 38px; }
+  .dock ul { gap: 1px; padding: 5px; }
+  .dock .sep { margin: 0 2px; }
+  .dock-item { width: 34px; height: 36px; }
 }
 
 /* ---------- motion: only when JS is on and the visitor hasn't opted out ---------- */
