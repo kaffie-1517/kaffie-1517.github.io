@@ -250,3 +250,13 @@ code { font: .9em var(--mono); padding: 1px 5px; border-radius: 5px; background:
 .exp[open] .when::after { transform: translateY(1px) rotate(225deg); }
 .exp summary:hover .when::after { border-color: var(--accent); }
 .exp .pts { margin-top: 12px; }
+
+/* ---------- open source: live GitHub fetch ---------- */
+.gh-status { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font: 12.5px var(--mono); color: var(--subtle); }
+.gh-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--subtle); animation: gh-pulse 1s ease-in-out infinite; }
+.gh-status.done::before { background: #22c55e; animation: none; }
+@keyframes gh-pulse { 50% { opacity: .25; } }
+.oss-list { transition: opacity .35s ease; }
+.oss-list.loading { opacity: 0; }
+.stars { margin-left: 10px; font: 12.5px var(--mono); font-weight: 400; color: var(--subtle); }
+@media (prefers-reduced-motion: reduce) { .gh-status::before { animation: none; } .oss-list { transition: none; } }
