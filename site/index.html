@@ -14,8 +14,8 @@
   <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0c0c0e" media="(prefers-color-scheme: dark)">
   <script>try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
-  <link rel="stylesheet" href="style.css?v=17">
-  <script src="main.js?v=17" defer></script>
+  <link rel="stylesheet" href="style.css?v=18">
+  <script src="main.js?v=18" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,33 +44,35 @@
     <ul class="rows">
       <li class="row">
         <img class="logo" src="assets/logos/cncf.png" alt="" width="40" height="40">
-        <details class="fold">
+        <details class="exp">
           <summary>
-            <div class="row-head"><h3>CNCF · LFX Mentorship</h3><time>Mar 2026 – May 2026</time></div>
-            <div class="role">Mentee, Volcano-global (Term 1 2026)</div>
-            <p>Built the end-to-end test suite for multi-cluster batch scheduling on Kubernetes.</p>
-            <span class="toggle" aria-hidden="true"></span>
+            <h3>CNCF · The Linux Foundation <span class="badge">Remote</span></h3>
+            <div class="role">Software Engineer Intern, Volcano</div>
+            <div class="when"><time>Mar 2026 – May 2026</time></div>
           </summary>
-          <ul>
-              <li>Go (Ginkgo) tests for vcjob, hyperjob and data-dependency, running on Kind + Karmada in GitHub Actions CI to gate upstream PRs.</li>
+          <ul class="pts">
+            <li>Built the end-to-end test suite for multi-cluster batch scheduling on Kubernetes in Volcano-global.</li>
+            <li>Go (Ginkgo) tests for vcjob, hyperjob and data-dependency, running on Kind + Karmada in GitHub Actions CI to gate upstream PRs.</li>
           </ul>
+          <ul class="tags"><li>Go</li><li>Ginkgo</li><li>Kubernetes</li><li>Karmada</li><li>Kind</li><li>GitHub Actions</li></ul>
         </details>
       </li>
       <li class="row">
         <img class="logo" src="assets/logos/hfcl.jpg" alt="" width="40" height="40">
-        <details class="fold">
+        <details class="exp">
           <summary>
-            <div class="row-head"><h3>HFCL</h3><time>Jan 2024 – Feb 2026</time></div>
+            <h3>HFCL</h3>
             <div class="role">SDE (Infra)</div>
-            <p>Built and ran backend services on AWS: event-driven processing with Lambda, SQS and Step Functions, deployed on Kubernetes across 250+ microservices serving 5,000+ users.</p>
-            <span class="toggle" aria-hidden="true"></span>
+            <div class="when"><time>Jan 2024 – Feb 2026</time></div>
           </summary>
-          <ul>
-              <li>Helm deploys to EKS, with config changes and log-based debugging.</li>
-              <li>Serverless layer (Lambda, SQS, Step Functions, DynamoDB) as code with AWS SAM, shipped bi-weekly through GitHub Actions.</li>
-              <li>Grafana and Prometheus alerting, plus warm-standby disaster recovery across 2 sites.</li>
-              <li>Linux incident response: debugged failed services and runaway processes, and wrote cron Bash scripts that prevented disk-full outages.</li>
+          <ul class="pts">
+            <li>Built and ran backend services on AWS: event-driven processing with Lambda, SQS and Step Functions, deployed on Kubernetes across 250+ microservices serving 5,000+ users.</li>
+            <li>Helm deploys to EKS, with config changes and log-based debugging.</li>
+            <li>Serverless layer (Lambda, SQS, Step Functions, DynamoDB) as code with AWS SAM, shipped bi-weekly through GitHub Actions.</li>
+            <li>Grafana and Prometheus alerting, plus warm-standby disaster recovery across 2 sites.</li>
+            <li>Linux incident response: debugged failed services and runaway processes, and wrote cron Bash scripts that prevented disk-full outages.</li>
           </ul>
+          <ul class="tags"><li>AWS</li><li>Lambda</li><li>SQS</li><li>Step Functions</li><li>DynamoDB</li><li>EKS</li><li>Helm</li><li>AWS SAM</li><li>Prometheus</li><li>Grafana</li><li>Bash</li></ul>
         </details>
       </li>
     </ul>

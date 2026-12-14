@@ -237,3 +237,16 @@ code { font: .9em var(--mono); padding: 1px 5px; border-radius: 5px; background:
 @media (max-width: 560px) {
   .row-head { flex-direction: column; align-items: flex-start; gap: 2px; }
 }
+
+/* ---------- experience: date is the toggle, points + stack inside ---------- */
+.exp summary { list-style: none; cursor: pointer; }
+.exp summary::-webkit-details-marker { display: none; }
+.exp summary:focus-visible { outline-offset: 6px; }
+.exp h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.badge { font-size: 12px; font-weight: 400; line-height: 1.6; padding: 0 7px; border: 1px solid var(--border); border-radius: 6px; color: var(--muted); background: var(--surface); }
+.exp .role { margin-top: 2px; }
+.exp .when { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14.5px; color: var(--text); }
+.exp .when::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid var(--subtle); border-bottom: 1.5px solid var(--subtle); transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+.exp[open] .when::after { transform: translateY(1px) rotate(225deg); }
+.exp summary:hover .when::after { border-color: var(--accent); }
+.exp .pts { margin-top: 12px; }
