@@ -49,14 +49,14 @@
     items.forEach((el) => el.classList.add("in"));
   }
 
-  // Open source: load the current PR titles from the GitHub API, with a short "fetching" line.
+  // Open source: load current PR titles from GitHub and the repo name from GitLab, with a short "fetching" line.
   const ossList = document.querySelector(".oss-list");
   const ghStatus = document.querySelector("[data-gh-status]");
   if (ossList && ghStatus && "fetch" in window) {
     let synced = 0;
     ossList.classList.add("loading");
     ghStatus.hidden = false;
-    ghStatus.textContent = "Fetching from GitHub…";
+    ghStatus.textContent = "Fetching from GitHub and GitLab…";
     const calls = [...ossList.querySelectorAll(".prs a")].map((a) => {
       const pr = a.href.match(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/pull\/(\d+)/);
       if (!pr) return null;
@@ -69,10 +69,21 @@
         })
         .catch(() => {});
     });
+    const gl = ossList.querySelector("h3 a[href^='https://gitlab.com/']");
+    if (gl) calls.push(
+      fetch("https://gitlab.com/api/v4/projects/" + encodeURIComponent(new URL(gl.href).pathname.slice(1)))
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (!d?.path) return;
+          gl.lastChild.textContent = d.path;
+          synced++;
+        })
+        .catch(() => {})
+    );
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     Promise.all([wait(900), Promise.race([Promise.all(calls), wait(3000)])]).then(() => {
       ossList.classList.remove("loading");
-      if (synced) { ghStatus.textContent = "Live from GitHub"; ghStatus.classList.add("done"); }
+      if (synced) { ghStatus.textContent = "Live from GitHub and GitLab"; ghStatus.classList.add("done"); }
       else ghStatus.hidden = true;
     });
   }
