@@ -49,25 +49,33 @@
     items.forEach((el) => el.classList.add("in"));
   }
 
-  // Open source: pull live star counts from the GitHub API, with a short "fetching" line.
+  // Open source: pull live star counts from the GitHub and GitLab APIs, with a short "fetching" line.
   const ossList = document.querySelector(".oss-list");
   const ghStatus = document.querySelector("[data-gh-status]");
   if (ossList && ghStatus && "fetch" in window) {
     const fmt = (n) => n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(n);
-    const links = [...ossList.querySelectorAll("h3 a[href^='https://github.com/']")];
+    const links = [...ossList.querySelectorAll("h3 a")];
     let synced = 0;
     ossList.classList.add("loading");
     ghStatus.hidden = false;
-    ghStatus.textContent = "Fetching from GitHub…";
+    ghStatus.textContent = "Fetching from GitHub and GitLab…";
+    const api = (a) => {
+      const { hostname, pathname } = new URL(a.href);
+      const path = pathname.slice(1);
+      return hostname === "gitlab.com"
+        ? "https://gitlab.com/api/v4/projects/" + encodeURIComponent(path)
+        : "https://api.github.com/repos/" + path;
+    };
     const calls = links.map((a) =>
-      fetch("https://api.github.com/repos/" + new URL(a.href).pathname.slice(1))
+      fetch(api(a))
         .then((r) => (r.ok ? r.json() : null))
         .then((d) => {
-          if (!d || typeof d.stargazers_count !== "number") return;
+          const stars = d?.stargazers_count ?? d?.star_count;
+          if (typeof stars !== "number") return;
           const s = document.createElement("span");
           s.className = "stars";
-          s.textContent = "★ " + fmt(d.stargazers_count);
-          s.title = d.stargazers_count.toLocaleString() + " stars on GitHub";
+          s.textContent = "★ " + fmt(stars);
+          s.title = stars.toLocaleString() + " stars";
           a.after(s);
           synced++;
         })
@@ -76,7 +84,7 @@
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     Promise.all([wait(900), Promise.race([Promise.all(calls), wait(3000)])]).then(() => {
       ossList.classList.remove("loading");
-      if (synced) { ghStatus.textContent = "Live from GitHub"; ghStatus.classList.add("done"); }
+      if (synced) { ghStatus.textContent = "Live from GitHub and GitLab"; ghStatus.classList.add("done"); }
       else ghStatus.hidden = true;
     });
   }
